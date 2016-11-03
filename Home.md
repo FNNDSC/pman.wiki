@@ -11,11 +11,11 @@ rstcheck README.rst
 #### Publish to Pypi
 ```
 $> python setup.py sdist
-$> twine upload dist/pypx-0.3.tar.gz
+$> twine upload dist/pman-0.9.tar.gz
 ```
 
 #### Tag Github version
 ```
-$> git tag 0.3
+$> git tag 0.9
 $> git push origin --tags
 ```
