@@ -3,6 +3,17 @@ Welcome to the pman wiki!
 
 ### Release process notes
 
+#### Update package version
+
+* README.rst
+* setup.py
+
+```
+# push to github
+git commit -am "v0.9"
+git push origin master
+```
+
 #### Check README.rst syntax
 ```
 rstcheck README.rst
