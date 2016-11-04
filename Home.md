@@ -9,9 +9,13 @@ Welcome to the pman wiki!
 * setup.py
 
 ```
-# push to github
+# push
 $> git commit -am "v0.9"
 $> git push origin master
+
+# and tag
+$> git tag 0.9
+$> git push origin --tags
 ```
 
 #### Check README.rst syntax
@@ -25,10 +29,4 @@ $> rstcheck README.rst
 ```
 $> python setup.py sdist
 $> twine upload dist/pman-0.9.tar.gz
-```
-
-#### Tag Github version
-```
-$> git tag 0.9
-$> git push origin --tags
 ```
