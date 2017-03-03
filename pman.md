@@ -66,8 +66,11 @@ When started as above, the terminal should display something like:
 It is often useful to keep an eye on this terminal while using `pman` since this captures all logging that `pman` will typically perform. To direct logs to a file, start `pman` with
 
 ```bash
-pman --raw 1 --http --port 5010 --listeners 12 --debugToFile --debugFile pman.log
+pman --raw 1 --http --port 5010 --listeners 12 --debugToFile --debugFile ~/pman.log
 ```
+
+Note that it is a good idea to specify the log target with a directory prefix/specifier.
+
 
 
 
