@@ -21,7 +21,7 @@ pman --raw 1 --http  --port 5010 --listeners 12
 see the in-line help for information on each of the passed flags, but importantly here is the 
 
 * `--port 5010` that specifies the port on which `pman` will listen;
-* `--listeners 12` that specifies how many threads to spawn. Each thread will hold/run a single application -- so `--listeners 12` means this instance of `pman` can service 12 requests *simultaneously*. This is important to understand. Once a job has been started or a request serviced, `pman` is ready to manage another request. -- the `listeners` denotes the number of effectively simultaneous requests to handle, and a request handler persists only as long as it takes to service the request. If `pman` is started with `--listeners 1`` this means that if a service request is being processed `pman` will not respond to other requests until the current request is complete.
+* `--listeners 12` that specifies how many threads to spawn. Each thread will service a request -- so `--listeners 12` means this instance of `pman` can service 12 requests *simultaneously*. This is important to understand. Once a job has been started or a request serviced, `pman` is ready to manage another request. -- the `listeners` denotes the number of effectively simultaneous requests to handle, and a request handler persists only as long as it takes to service the request. If `pman` is started with `--listeners 1` this means that if a service request is being processed `pman` will not respond to other requests until the current request is complete.
 
 ### What to expect
 
