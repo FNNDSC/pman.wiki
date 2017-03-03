@@ -62,6 +62,7 @@ When started as above, the terminal should display something like:
 2017-03-03 21:07:29.216823 | <_MainThread(MainThread, started 140488191162112)> |                     col2_print |        HTTP response back mode
 2017-03-03 21:07:29.217085 | <_MainThread(MainThread, started 140488191162112)> |                     col2_print |                                                  1
 ```
+Note in the above example the service is listening on host `172.17.0.2:5010` which will be used in all subsequent examples.
 
 It is often useful to keep an eye on this terminal while using `pman` since this captures all logging that `pman` will typically perform. To direct logs to a file, start `pman` with
 
@@ -195,6 +196,137 @@ purl --content-type application/vnd.collection+json \
                 "jid":      "cal-job-1234",
                 "threaded": true
         }
-}' 
+}' --quiet --jsonpprintindent 4 
 ```
  
+which returns with
+
+```json
+{
+    "meta": {
+        "jid": "cal-job-1234",
+        "threaded": true,
+        "cmd": "cal 7 1970",
+        "auid": "rudolphpienaar"
+    },
+    "status": true,
+    "path": "/api/v1/cmd",
+    "jobRootDir": "20170303164938.122651_6e09943c-6fc0-45c8-b088-2394e5886b69",
+    "receivedByServer": [
+        "POST /api/v1/cmd HTTP/1.1\r",
+        "Host: 172.17.0.2:5010\r",
+        "User-Agent: PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3\r",
+        "Accept: */*\r",
+        "Content-type: application/vnd.collection+json\r",
+        "Content-Length: 128\r",
+        "\r",
+        "{\"payload\": {\"meta\": {\"jid\": \"cal-job-1234\", \"threaded\": true, \"cmd\": \"cal 7 1970\", \"auid\": \"rudolphpienaar\"}, \"action\": \"run\"}}"
+    ],
+    "action": "run",
+    "payloadsize": 128,
+    "RESTverb": "POST",
+    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r"
+}
+```
+
+This job probably had already finished by the time `purl` had written the above to the terminal. Nonetheless, we can now ask `pman` for information about this job. For example, let's ask for the `stdout` of the app:
+
+```bash
+purl --content-type application/vnd.collection+json \                                                
+ --content-type application/vnd.collection+json \
+ --verb POST \
+ --raw \
+ --http 172.17.0.2:5010/api/v1/cmd \
+ --jsonwrapper 'payload' \
+ --msg \
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "stdout"
+        }
+}' --quiet --jsonpprintindent 4      
+```
+
+which returns
+
+```js
+{
+    "RESTverb": "POST",
+    "d_ret": {
+        "0": {
+            "20170303164938.122651_6e09943c-6fc0-45c8-b088-2394e5886b69": {
+                "end": {
+                    "0": {
+                        "endInfo": {
+                            "0": {
+                                "stdout": "     July 1970        \nSu Mo Tu We Th Fr Sa  \n          1  2  3  4  \n 5  6  7  8  9 10 11  \n12 13 14 15 16 17 18  \n19 20 21 22 23 24 25  \n26 27 28 29 30 31     \n                      \n"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "payloadsize": 128,
+    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r",
+    "meta": {
+        "when": "end",
+        "value": "cal-job-1234",
+        "key": "jid",
+        "job": "0",
+        "field": "stdout"
+    },
+    "receivedByServer": [
+        "POST /api/v1/cmd HTTP/1.1\r",
+        "Host: 172.17.0.2:5010\r",
+        "User-Agent: PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3\r",
+        "Accept: */*\r",
+        "Content-type: application/vnd.collection+json\r",
+        "Content-Length: 128\r",
+        "\r",
+        "{\"payload\": {\"action\": \"search\", \"meta\": {\"key\": \"jid\", \"value\": \"cal-job-1234\", \"when\": \"end\", \"job\": \"0\", \"field\": \"stdout\"}}}"
+    ],
+    "action": "search",
+    "status": true,
+    "path": "/api/v1/cmd"
+}
+```
+
+Here, the `stdout` is embedded in the `d_ret` record. Notice that the formatting is lost, but we can regenerate this with some shell piping:
+
+```bash
+```bash
+purl --content-type application/vnd.collection+json \                                                
+ --content-type application/vnd.collection+json \
+ --verb POST \
+ --raw \
+ --http 172.17.0.2:5010/api/v1/cmd \
+ --jsonwrapper 'payload' \
+ --msg \
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "stdout"
+        }
+}' --quiet --jsonpprintindent 4 | grep July | awk -F \: '{print $2}' | xargs -i% printf "%" 
+```
+
+which results in 
+
+```bash
+     July 1970        
+Su Mo Tu We Th Fr Sa  
+          1  2  3  4  
+ 5  6  7  8  9 10 11  
+12 13 14 15 16 17 18  
+19 20 21 22 23 24 25  
+26 27 28 29 30 31     
+```
+
+
