@@ -298,7 +298,6 @@ which returns
 Here, the `stdout` is embedded in the `d_ret` record. Notice that the formatting is lost, but we can regenerate this with some shell piping:
 
 ```bash
-```bash
 purl --content-type application/vnd.collection+json \                                                
  --content-type application/vnd.collection+json \
  --verb POST \
@@ -314,7 +313,8 @@ purl --content-type application/vnd.collection+json \
                 "when":         "end",
                 "field":        "stdout"
         }
-}' --quiet --jsonpprintindent 4 | grep July | awk -F \: '{print $2}' | xargs -i% printf "%" 
+}' --quiet --jsonpprintindent 4 |\
+ grep July | awk -F \: '{print $2}' | xargs -i% printf "%" 
 ```
 
 which results in 
