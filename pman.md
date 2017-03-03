@@ -329,4 +329,22 @@ Su Mo Tu We Th Fr Sa
 26 27 28 29 30 31     
 ```
 
+The important points to note in this query are the `meta` parameters to the `search` command. Essentially we asked `pman` to search for a hit with a `jid` (job-ID) of `cal-job-1234` (which was the `jid` we specified when we contacted `pman` originally). The job hit will contain a lot of information. We can prune this a bit by asking for a specific subset, specified by the `job`, `when`, and `field` parameters as shown.
 
+Try the same query using 
+
+```bash
+purl --content-type application/vnd.collection+json \                                                
+ --content-type application/vnd.collection+json \
+ --verb POST \
+ --raw \
+ --http 172.17.0.2:5010/api/v1/cmd \
+ --jsonwrapper 'payload' \
+ --msg \
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234"
+        }
+}' --quiet --jsonpprintindent 4   
+```
