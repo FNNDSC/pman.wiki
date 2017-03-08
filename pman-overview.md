@@ -24,4 +24,4 @@ To search for a process, see [here](https://github.com/FNNDSC/pman/wiki/pman-com
 
 ``pman`` maintains a human-friendly/readable database of jobs and history, typically in the ``/tmp/pman`` directory of the machine on which it is run.
 
-## --30--
+_--30--_
