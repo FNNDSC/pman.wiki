@@ -1,0 +1,64 @@
+# `pman` command: ``template page``
+
+## Abstract
+
+This page is a template for ``pman`` command detail.
+
+## Preconditions
+
+These are the preconditions that must be satisfied for the page contents to be valid.
+
+* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
+* Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
+
+```bash
+pman --raw 1 --http  --port 5010 --listeners 12
+```
+
+## ``msg`` summary
+
+This section contains the ``msg`` JSON string transmitted to ``pman``:
+
+```json
+ {  "action": "someAction",
+         "meta": {
+                 "metaVar1":     "var1_value",
+                 "metaVar2":     "var2_value"
+         }
+ } 
+```
+
+## ``someAction``
+
+This section describes transmitting the action using ``purl``:
+
+
+```bash
+purl --content-type application/vnd.collection+json \                                                
+ --content-type application/vnd.collection+json \
+ --verb POST \
+ --raw \
+ --http 172.17.0.2:5010/api/v1/cmd \
+ --jsonwrapper 'payload' \
+ --msg \
+' {  "action": "someAction",
+         "meta": {
+                 "metaVar1":     "var1_value",
+                 "metaVar2":     "var2_value"
+         }
+ }'
+``` 
+
+# return payload
+
+This documents the return JSON payload from ``pman``:
+
+```json
+{
+    "someField": "someValue"
+}
+```
+## end
+
+This is the end of the page.
+
