@@ -39,7 +39,8 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
                 "when":         "end",
                 "field":        "stdout"
         }
-}```
+}
+```
 
 ## ``search``
 
