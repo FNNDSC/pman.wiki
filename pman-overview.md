@@ -1,4 +1,4 @@
-# ``pman``
+# ``pman`` overview
 
 ## Abstract
 
