@@ -55,7 +55,7 @@ to start the ``sleep`` process.
 
 Now, copy paste above ``purl`` prefix and use as ``msg`` payload:
 
-#### status
+#### start status
 
 ```bash
 '{  "action": "status",
@@ -69,11 +69,68 @@ Now, copy paste above ``purl`` prefix and use as ``msg`` payload:
 which should return
 
 ```json
-
+{
+    "payloadsize": 80,
+    "action": "status",
+    "meta": {
+        "value": "sleep-1234",
+        "key": "jid"
+    },
+    "d_ret": {
+        "0.end": {
+            "jobRoot": "20170308164211.942222_5f540393-9ed4-489e-8a65-1ae636d16424",
+            "returncode": []
+        },
+        "l_status": [
+            "started"
+        ],
+        "0.start": {
+            "jobRoot": "20170308164211.942222_5f540393-9ed4-489e-8a65-1ae636d16424",
+            "startTrigger": [
+                true
+            ]
+        }
+    },
+    "status": true,
+    "RESTverb": "POST",
+    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r",
+    "receivedByServer": [
+        "POST /api/v1/cmd HTTP/1.1\r",
+        "Host: 172.17.0.2:5010\r",
+        "User-Agent: PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3\r",
+        "Accept: */*\r",
+        "Content-type: application/vnd.collection+json\r",
+        "Content-Length: 80\r",
+        "\r",
+        "{\"payload\": {\"action\": \"status\", \"meta\": {\"key\": \"jid\", \"value\": \"sleep-1234\"}}}"
+    ],
+    "path": "/api/v1/cmd"
+}
 ```
 
+Note that the ``l_status`` is returned as ``started``. 
 
-#### done
+#### end status
+
+As before, copy paste the ``purl`` prefix and use the same ``msg`` payload:
+
+```bash
+'{  "action": "status",
+        "meta": {
+                "key":          "jid",
+                "value":        "sleep-1234"
+        }
+}' --quiet --jsonpprintindent 4  
+```
+
+This time the return JSON contains:
+
+```json
+      "l_status": [
+            "finishedSuccessfully"
+        ]
+```
+
 
 ```bash
 '{  "action": "done",
