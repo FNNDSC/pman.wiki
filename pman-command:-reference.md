@@ -90,7 +90,14 @@ Now, copy paste one of the following into the same line (and press enter!)
 }' --quiet --jsonpprintindent 4  
 ```
 
-
+```
+{  "action": "quit",
+    "meta": {
+                "when":         "now",
+                "saveDB":       true
+            }
+}' --quiet --jsonpprintindent 4
+```
 
 --30--
 
