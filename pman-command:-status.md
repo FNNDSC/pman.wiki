@@ -64,7 +64,6 @@ purl --content-type application/vnd.collection+json \
 The above call returns the JSON string:
 
 ```json
-```
 {
     "RESTverb": "POST",
     "d_ret": {
