@@ -38,6 +38,8 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 }
 ```
 
+The ``when`` indicates a time delay, in this case right now, and the ``saveDB`` indicates to save the state of the DB before quitting.
+
 ## ``quit``
 
 Assuming satisfied preconditions, let's just quit.
