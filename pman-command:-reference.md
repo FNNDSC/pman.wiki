@@ -93,7 +93,7 @@ Now, copy paste one of the following into the same line (and press enter!)
 #### quit
 
 ```
-{  "action": "quit",
+'{  "action": "quit",
     "meta": {
                 "when":         "now",
                 "saveDB":       true
