@@ -92,7 +92,7 @@ Now, copy paste one of the following into the same line (and press enter!)
 
 #### quit
 
-```
+```bash
 '{  "action": "quit",
     "meta": {
                 "when":         "now",
