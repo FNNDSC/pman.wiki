@@ -49,7 +49,11 @@ purl --content-type application/vnd.collection+json \
 }' --quiet --jsonpprintindent 4      
 ```
 
-# return payload
+The pattern of ``meta`` fields and values define the parameters of the search to perform. Here, we are searching the space of managed processes such that the ``jid`` is ``cal-job-1234`` and we are asking for the ``stdout`` field of the processs.
+
+## return payload
+
+The above returns a JSON string
 
 ```js
 {
@@ -182,3 +186,7 @@ The above call returns the JSON string:
 ## notes
 
 This job probably had already finished by the time `purl` had written the above to the terminal. 
+
+## end
+
+This is the end of the page.
