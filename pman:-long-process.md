@@ -30,7 +30,7 @@ This spawns a simple ``sleep`` process that essentially just does nothing for ``
 
 ## start sleeping...
 
-Type a new ``purl`` command starting with
+Type a new ``purl`` command starting with (just copy/paste the following into a terminal):
 
 ```bash
 purl --content-type application/vnd.collection+json --content-type application/vnd.collection+json  --verb POST  --raw  --http 172.17.0.2:5010/api/v1/cmd  --jsonwrapper 'payload'  --msg \
@@ -39,8 +39,7 @@ purl --content-type application/vnd.collection+json --content-type application/v
 and finish with the relevant ``msg`` payload:
 
 ```bash
-'
-{  "action": "run",
+'{  "action": "run",
         "meta": {
                 "cmd":      "sleep 30",
                 "auid":     "rudolphpienaar",
@@ -48,6 +47,7 @@ and finish with the relevant ``msg`` payload:
                 "threaded": true
         }
 }' --quiet --jsonpprintindent 4 
+```
 
 to start the ``sleep`` process.
 
