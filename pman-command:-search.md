@@ -11,6 +11,7 @@ This page describes the ``search`` command to ``pman``. It is used to query a ``
 
 ```bash
 pman --raw 1 --http  --port 5010 --listeners 12
+```
 
 * This page assumes that a previous run has been managed with parameters
 
