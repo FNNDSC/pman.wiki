@@ -6,7 +6,8 @@ This page describes the ``hello`` command to ``pman``. It is used to simply test
 
 ## Preconditions
 
-* Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
+* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
+* Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup)).
 
 ## ``msg`` summary
 
