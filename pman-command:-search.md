@@ -201,6 +201,51 @@ The above call returns the JSON string:
 }
 ```
 
+## other search fields
+
+Using the core base call of
+
+```bash
+purl --content-type application/vnd.collection+json --content-type application/vnd.collection+json  --verb POST  --raw  --http 172.17.0.2:5010/api/v1/cmd  --jsonwrapper 'payload'  --msg \
+```
+
+experiment with the following ``msg`` payloads:
+
+```bash
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "cmd"
+        }
+}' --quiet --jsonpprintindent 4 
+
+
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "returncode"
+        }
+}' --quiet --jsonpprintindent 4 
+
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "auid"
+        }
+}' --quiet --jsonpprintindent 4 
+
+```
+
+
 ## notes
 
 This job probably had already finished by the time `purl` had written the above to the terminal. 
