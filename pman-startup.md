@@ -1,4 +1,4 @@
-# pman startup
+# ``pman`` startup
 
 ## Abstract
 
