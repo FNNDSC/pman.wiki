@@ -8,6 +8,10 @@
 
 See the main page [here](https://github.com/FNNDSC/pman).
 
+## Startup
+
+See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
+
 ## Running
 
 ### Quick start
