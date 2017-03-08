@@ -58,3 +58,57 @@ purl --content-type application/vnd.collection+json \
         }
 }' --quiet --jsonpprintindent 4  
 ```
+
+## return payload
+
+The above call returns the JSON string:
+
+```json
+```
+{
+    "RESTverb": "POST",
+    "d_ret": {
+        "0.start": {
+            "startTrigger": [
+                true
+            ],
+            "jobRoot": "20170303164938.122651_6e09943c-6fc0-45c8-b088-2394e5886b69"
+        },
+        "l_status": [
+            "finishedSuccessfully"
+        ],
+        "0.end": {
+            "jobRoot": "20170303164938.122651_6e09943c-6fc0-45c8-b088-2394e5886b69",
+            "returncode": [
+                0
+            ]
+        }
+    },
+    "meta": {
+        "value": "cal-job-1234",
+        "key": "jid"
+    },
+    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r",
+    "status": true,
+    "path": "/api/v1/cmd",
+    "receivedByServer": [
+        "POST /api/v1/cmd HTTP/1.1\r",
+        "Host: 172.17.0.2:5010\r",
+        "User-Agent: PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3\r",
+        "Accept: */*\r",
+        "Content-type: application/vnd.collection+json\r",
+        "Content-Length: 82\r",
+        "\r",
+        "{\"payload\": {\"action\": \"status\", \"meta\": {\"value\": \"cal-job-1234\", \"key\": \"jid\"}}}"
+    ],
+    "payloadsize": 82,
+    "action": "status"
+}
+```
+
+## notes
+
+This job probably had already finished by the time `purl` had written the above to the terminal. 
+
+--30--
+
