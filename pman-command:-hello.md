@@ -66,7 +66,7 @@ purl --content-type application/vnd.collection+json \
  }' --quite --jsonpprintindent 4
 ```
 
-# return
+# return payload
 
 The returned JSON string from the call:
 
