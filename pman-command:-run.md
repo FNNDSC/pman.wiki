@@ -1,7 +1,30 @@
 # pman command: run
 
+## Abstract
 
-## Running a process
+This page describes the ``run`` command to ``pman``. It is used to spawn a process on the underlying shell/OS.
+
+## Preconditions
+
+* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
+* Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup)).
+
+## ``msg`` summary
+
+The ``msg`` payload of the REST interaction with ``pman`` is:
+
+```json
+{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970",
+                "auid":     "rudolphpienaar",
+                "jid":      "cal-job-1234",
+                "threaded": true
+        }
+}
+```
+
+## ``run``
 
 The real purpose of `pman` is to manage processes. Let's send it a simple job, the UNIX calendar command to simply print a month in a given year. In this case, the command we wish to run is `cal 7 1970`. Using `purl` this can be specified with:
 
@@ -22,8 +45,9 @@ purl --content-type application/vnd.collection+json \
         }
 }' --quiet --jsonpprintindent 4 
 ```
- 
-which returns with
+## return payload
+
+The above call returns the JSON string:
 
 ```json
 {
@@ -53,4 +77,6 @@ which returns with
 }
 ```
 
-This job probably had already finished by the time `purl` had written the above to the terminal. Nonetheless, we can now ask `pman` for information about this job. For example, let's ask for the `stdout` of the app:
+## notes
+
+This job probably had already finished by the time `purl` had written the above to the terminal. 
