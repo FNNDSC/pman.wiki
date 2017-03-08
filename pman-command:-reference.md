@@ -50,22 +50,33 @@ purl --content-type application/vnd.collection+json --content-type application/v
                 "field":        "stdout"
         }
 }' --quiet --jsonpprintindent 4 
+```
 
+#### status
+
+```bash
 '{  "action": "status",
         "meta": {
                 "key":          "jid",
                 "value":        "cal-job-1234"
         }
 }' --quiet --jsonpprintindent 4  
+```
 
+#### done
+
+```bash
 '{  "action": "done",
         "meta": {
                 "key":          "jid",
                 "value":        "cal-job-1234"
         }
 }' --quiet --jsonpprintindent 4  
+```
 
+#### info
 
+```bash
 '{  "action": "info",
         "meta": {
                 "key":          "jid",
