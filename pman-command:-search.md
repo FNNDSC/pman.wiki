@@ -51,6 +51,8 @@ purl --content-type application/vnd.collection+json \
 
 The pattern of ``meta`` fields and values define the parameters of the search to perform. Here, we are searching the space of managed processes such that the ``jid`` is ``cal-job-1234`` and we are asking for the ``stdout`` field of the processs.
 
+The ``job`` and ``when`` fields are related to how the underlying ``crunner`` app actually runs a process. Jobs have two epochs, a ``start`` and ``end``, and also a count. The first job is always job ``0`` and is only meaningful a compound statement, such as ``cmd0 ; cmd1; cmd2; cmd3; ... ; cmdN``.
+
 ## return payload
 
 The above returns a JSON string
