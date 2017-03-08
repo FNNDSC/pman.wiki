@@ -90,6 +90,8 @@ Now, copy paste one of the following into the same line (and press enter!)
 }' --quiet --jsonpprintindent 4  
 ```
 
+#### quit
+
 ```
 {  "action": "quit",
     "meta": {
