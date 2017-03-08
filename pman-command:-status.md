@@ -1,4 +1,4 @@
-# pman command: status
+# ``pman`` command: ``status``
 
 ## Abstract
 
