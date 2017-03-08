@@ -26,6 +26,8 @@ pman --raw 1 --http  --port 5010 --listeners 12
 }
 ```
 
+## ``msg`` summary ##
+
 ## ``search``
 
 Assuming satisfied preconditions, let's search for information about a process. For example, let's ask for the `stdout` of the app with ``jid`` of ``cal-job-1234``:
