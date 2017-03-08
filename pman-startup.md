@@ -6,7 +6,7 @@ This page provides the ``startup`` instructions for ``pman``, as well as what to
 
 ## Startup
 
-To start ``pman`` service, run
+To start the ``pman`` service, run
 
 ```bash
 pman --raw 1 --http  --port 5010 --listeners 12
