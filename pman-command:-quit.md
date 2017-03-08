@@ -64,24 +64,13 @@ The above call returns the JSON string:
 
 ```json
 {
-    "action": "info",
-    "d_ret": {
-        "0.1": {
-            "20170303164938.122651_6e09943c-6fc0-45c8-b088-2394e5886b69": {
-                "endInfo": {
-                    "allJobsDone": true
-                }
-            }
-        },
-        "0.0": {
-            "20170303164938.122651_6e09943c-6fc0-45c8-b088-2394e5886b69": {
-                "startInfo": {
-                    "allJobsStarted": true
-                }
-            }
-        }
+    "action": "quit",
+    "meta": {
+        "saveDB": true,
+        "when": "now"
     },
-    "path": "/api/v1/cmd",
+    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r",
+    "payloadsize": 72,
     "RESTverb": "POST",
     "receivedByServer": [
         "POST /api/v1/cmd HTTP/1.1\r",
@@ -89,22 +78,16 @@ The above call returns the JSON string:
         "User-Agent: PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3\r",
         "Accept: */*\r",
         "Content-type: application/vnd.collection+json\r",
-        "Content-Length: 93\r",
+        "Content-Length: 72\r",
         "\r",
-        "{\"payload\": {\"action\": \"info\", \"meta\": {\"key\": \"jid\", \"value\": \"cal-job-1234\", \"path\": \"/\"}}}"
+        "{\"payload\": {\"action\": \"quit\", \"meta\": {\"saveDB\": true, \"when\": \"now\"}}}"
     ],
     "status": true,
-    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r",
-    "meta": {
-        "key": "jid",
-        "value": "cal-job-1234",
-        "path": "/"
-    },
-    "payloadsize": 93
+    "path": "/api/v1/cmd",
+    "d_ret": {}
 }
 ```
-
-with the ``endInfo`` and ``startInfo`` values as shown.
+with the result that the remote ``pman`` service has shutdown gracefully.
 
 ## notes
 
