@@ -1,1 +1,111 @@
-``pman``: long process
+# ``pman``: long process
+
+## Abstract
+
+This page describes using ``pman`` to start a process that will run for a reasonable amount of time, and show how to query for this process, and also how ``pman`` reports failure conditions.
+
+## Preconditions
+
+* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
+* Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
+
+```bash
+pman --raw 1 --http  --port 5010 --listeners 12
+```
+
+* This page assumes that a previous run has been managed with parameters
+
+```json
+{  "action": "run",
+        "meta": {
+                "cmd":      "sleep 30",
+                "auid":     "rudolphpienaar",
+                "jid":      "sleep-1234",
+                "threaded": true
+        }
+}
+```
+
+This spawns a simple ``sleep`` process that essentially just does nothing for ``30`` seconds. In this example we will explore what is returned while the process is still running, what is returned when it ends, and also what happens if a process dies unexpectedly.
+
+## start sleeping...
+
+Type a new ``purl`` command starting with
+
+```bash
+purl --content-type application/vnd.collection+json --content-type application/vnd.collection+json  --verb POST  --raw  --http 172.17.0.2:5010/api/v1/cmd  --jsonwrapper 'payload'  --msg \
+```
+
+and finish with the relevant ``msg`` payload:
+
+```bash
+'
+{  "action": "run",
+        "meta": {
+                "cmd":      "sleep 30",
+                "auid":     "rudolphpienaar",
+                "jid":      "sleep-1234",
+                "threaded": true
+        }
+}' --quiet --jsonpprintindent 4 
+
+to start the ``sleep`` process.
+
+## check on process while sleeping
+
+Now, copy paste above ``purl`` prefix and use as ``msg`` payload:
+
+#### status
+
+```bash
+'{  "action": "status",
+        "meta": {
+                "key":          "jid",
+                "value":        "sleep-1234"
+        }
+}' --quiet --jsonpprintindent 4  
+```
+
+which should return
+
+```json
+
+```
+
+
+#### done
+
+```bash
+'{  "action": "done",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234"
+        }
+}' --quiet --jsonpprintindent 4  
+```
+
+#### info
+
+```bash
+'{  "action": "info",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "path":         "/"
+        }
+}' --quiet --jsonpprintindent 4  
+```
+
+#### quit
+
+```bash
+'{  "action": "quit",
+    "meta": {
+                "when":         "now",
+                "saveDB":       true
+            }
+}' --quiet --jsonpprintindent 4
+```
+
+--30--
+
