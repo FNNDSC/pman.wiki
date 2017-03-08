@@ -187,6 +187,4 @@ The above call returns the JSON string:
 
 This job probably had already finished by the time `purl` had written the above to the terminal. 
 
-## end
-
-This is the end of the page.
+## --30--
