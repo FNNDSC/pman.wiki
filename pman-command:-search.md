@@ -28,7 +28,7 @@ pman --raw 1 --http  --port 5010 --listeners 12
 
 ## ``search``
 
-The real purpose of `pman` is to manage processes. Let's send it a simple job, the UNIX calendar command to simply print a month in a given year. In this case, the command we wish to run is `cal 7 1970`. Using `purl` this can be specified with:
+Assuming satisfied preconditions, let's search for information about a process. For example, let's ask for the `stdout` of the app with ``jid`` of ``cal-job-1234``:
 
 ```bash
 purl --content-type application/vnd.collection+json \                                                
@@ -38,14 +38,114 @@ purl --content-type application/vnd.collection+json \
  --http 172.17.0.2:5010/api/v1/cmd \
  --jsonwrapper 'payload' \
  --msg \
-'{  "action": "run",
+'{  "action": "search",
         "meta": {
-                "cmd":      "cal 7 1970",
-                "auid":     "rudolphpienaar",
-                "jid":      "cal-job-1234",
-                "threaded": true
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "stdout"
         }
-}' --quiet --jsonpprintindent 4 
+}' --quiet --jsonpprintindent 4      
+```
+
+# return payload
+
+```js
+{
+    "RESTverb": "POST",
+    "d_ret": {
+        "0": {
+            "20170303164938.122651_6e09943c-6fc0-45c8-b088-2394e5886b69": {
+                "end": {
+                    "0": {
+                        "endInfo": {
+                            "0": {
+                                "stdout": "     July 1970        \nSu Mo Tu We Th Fr Sa  \n          1  2  3  4  \n 5  6  7  8  9 10 11  \n12 13 14 15 16 17 18  \n19 20 21 22 23 24 25  \n26 27 28 29 30 31     \n                      \n"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "payloadsize": 128,
+    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r",
+    "meta": {
+        "when": "end",
+        "value": "cal-job-1234",
+        "key": "jid",
+        "job": "0",
+        "field": "stdout"
+    },
+    "receivedByServer": [
+        "POST /api/v1/cmd HTTP/1.1\r",
+        "Host: 172.17.0.2:5010\r",
+        "User-Agent: PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3\r",
+        "Accept: */*\r",
+        "Content-type: application/vnd.collection+json\r",
+        "Content-Length: 128\r",
+        "\r",
+        "{\"payload\": {\"action\": \"search\", \"meta\": {\"key\": \"jid\", \"value\": \"cal-job-1234\", \"when\": \"end\", \"job\": \"0\", \"field\": \"stdout\"}}}"
+    ],
+    "action": "search",
+    "status": true,
+    "path": "/api/v1/cmd"
+}
+```
+
+Here, the `stdout` is embedded in the `d_ret` record. Notice that the formatting is lost, but we can regenerate this with some shell piping:
+
+```bash
+purl --content-type application/vnd.collection+json \                                                
+ --content-type application/vnd.collection+json \
+ --verb POST \
+ --raw \
+ --http 172.17.0.2:5010/api/v1/cmd \
+ --jsonwrapper 'payload' \
+ --msg \
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "stdout"
+        }
+}' --quiet --jsonpprintindent 4 |\
+ grep July | awk -F \: '{print $2}' | xargs -i% printf "%" 
+```
+
+which results in 
+
+```bash
+     July 1970        
+Su Mo Tu We Th Fr Sa  
+          1  2  3  4  
+ 5  6  7  8  9 10 11  
+12 13 14 15 16 17 18  
+19 20 21 22 23 24 25  
+26 27 28 29 30 31     
+```
+
+The important points to note in this query are the `meta` parameters to the `search` command. Essentially we asked `pman` to search for a hit with a `jid` (job-ID) of `cal-job-1234` (which was the `jid` we specified when we contacted `pman` originally). The job hit will contain a lot of information. We can prune this a bit by asking for a specific subset, specified by the `job`, `when`, and `field` parameters as shown.
+
+Try the same query using 
+
+```bash
+purl --content-type application/vnd.collection+json \                                                
+ --content-type application/vnd.collection+json \
+ --verb POST \
+ --raw \
+ --http 172.17.0.2:5010/api/v1/cmd \
+ --jsonwrapper 'payload' \
+ --msg \
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234"
+        }
+}' --quiet --jsonpprintindent 4   
 ```
 ## return payload
 
