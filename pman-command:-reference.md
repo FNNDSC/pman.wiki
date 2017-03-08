@@ -1,1 +1,81 @@
-pman: command overview
+# ``pman`` reference
+
+## Abstract
+
+This page provides a simple set of copy/paste friendly commands for all the ``pman`` commands.
+
+## Preconditions
+
+* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
+* Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
+
+```bash
+pman --raw 1 --http  --port 5010 --listeners 12
+```
+
+* This page assumes that a previous run has been managed with parameters
+
+```json
+{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970",
+                "auid":     "rudolphpienaar",
+                "jid":      "cal-job-1234",
+                "threaded": true
+        }
+}
+```
+
+## Reference
+
+### Start prefix
+
+Start the ``purl`` command with
+
+```bash
+purl --content-type application/vnd.collection+json --content-type application/vnd.collection+json  --verb POST  --raw  --http 172.17.0.2:5010/api/v1/cmd  --jsonwrapper 'payload'  --msg \
+```
+
+### Message payloads
+
+#### search
+
+```bash
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "stdout"
+        }
+}' --quiet --jsonpprintindent 4 
+
+'{  "action": "status",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234"
+        }
+}' --quiet --jsonpprintindent 4  
+
+'{  "action": "done",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234"
+        }
+}' --quiet --jsonpprintindent 4  
+
+
+'{  "action": "info",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "path":         "/"
+        }
+}' --quiet --jsonpprintindent 4  
+```
+
+
+
+--30--
+
