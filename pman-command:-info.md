@@ -1,4 +1,4 @@
-# pman command: info
+# ``pman`` command: ``info``
 
 ## Abstract
 
