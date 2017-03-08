@@ -1,4 +1,4 @@
-# pman command: run
+# ``pman`` command: ``run``
 
 ## Abstract
 
