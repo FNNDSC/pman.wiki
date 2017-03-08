@@ -1,4 +1,4 @@
-# pman command: search
+# ``pman`` command: ``search``
 
 ## Abstract
 
