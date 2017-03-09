@@ -57,7 +57,7 @@ Assuming satisfied preconditions, let's search for the ``done`` information abou
 
 Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
 
-```
+```bash
 '{  "action": "done",
         "meta": {
                 "key":          "jid",
