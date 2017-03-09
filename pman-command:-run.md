@@ -30,16 +30,24 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``run``
 
-The real purpose of `pman` is to manage processes. Let's send it a simple job, the UNIX calendar command to simply print a month in a given year. In this case, the command we wish to run is `cal 7 1970`. Using `purl` this can be specified with:
+
+### ``purl`` prefix
+
+Start the ``purl`` command with
 
 ```bash
-purl --content-type application/vnd.collection+json \                                                
- --content-type application/vnd.collection+json \
- --verb POST \
- --raw \
- --http 172.17.0.2:5010/api/v1/cmd \
- --jsonwrapper 'payload' \
- --msg \
+purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+```
+
+simple copy/paste the above line into a terminal. Do not press enter!
+
+### ``msg`` suffix
+
+The real purpose of `pman` is to manage processes. Let's send it a simple job, the UNIX calendar command to simply print a month in a given year. In this case, the command we wish to run is `cal 7 1970`. 
+
+Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
+
+```
 '{  "action": "run",
         "meta": {
                 "cmd":      "cal 7 1970",
