@@ -166,10 +166,10 @@ rudolph+  1203  1202  0 10:11 ?        00:00:00 sleep 300
 rudolph+  1205   867  0 10:11 ?        00:00:00 grep sleep
 ```
 
-of course, your PIDs will be different. Now kill the ``sleep`` from the command line (using of course the correct PID for your example)
+of course, your PIDs will be different. Now kill the ``sleep`` from the command line (using of course the correct PID for your example) -- in my case, this is ``PID == 1203``.
 
 ```bash
-kill -9 1202
+kill -9 1203
 ```
 
 Now, let's query the status of this process from ``pman``. Send the following ``msg`` payload:
@@ -183,7 +183,51 @@ Now, let's query the status of this process from ``pman``. Send the following ``
 }' --quiet --jsonpprintindent 4  
 ```
 
+which should return
 
+```json
+{
+    "RESTverb": "POST",
+    "action": "status",
+    "path": "/api/v1/cmd",
+    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r",
+    "payloadsize": 80,
+    "d_ret": {
+        "l_status": [
+            "finishedWithError"
+        ],
+        "0.start": {
+            "startTrigger": [
+                true
+            ],
+            "jobRoot": "20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f"
+        },
+        "0.end": {
+            "returncode": [
+                -9
+            ],
+            "jobRoot": "20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f"
+        }
+    },
+    "receivedByServer": [
+        "POST /api/v1/cmd HTTP/1.1\r",
+        "Host: 172.17.0.2:5010\r",
+        "User-Agent: PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3\r",
+        "Accept: */*\r",
+        "Content-type: application/vnd.collection+json\r",
+        "Content-Length: 80\r",
+        "\r",
+        "{\"payload\": {\"action\": \"status\", \"meta\": {\"value\": \"sleep-died\", \"key\": \"jid\"}}}"
+    ],
+    "status": true,
+    "meta": {
+        "value": "sleep-died",
+        "key": "jid"
+    }
+}
+```
+
+Note that the ``l_status`` list contains ``finishedWithError`` and the actual ``returncode`` is ``-9``.
 
 
 --30--
