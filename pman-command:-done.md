@@ -111,9 +111,5 @@ The above call returns the JSON string:
 
 where the ``d_ret`` field indicates that the job has started and also ended with ``returncode`` of 0.
 
-## notes
-
-This job probably had already finished by the time `purl` had written the above to the terminal. 
-
 --30--
 
