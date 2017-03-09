@@ -44,7 +44,11 @@ simple copy/paste the above line into a terminal. Do not press enter!
 
 Assuming satisfied preconditions, let's simply ``get`` some elements directly from the ``pman`` database/datatree. The representation of data in the ``pman`` database is directly equivalent also to how data is saved to the ``pman`` database on the host machine running the ``pman`` service.
 
-Simply hitting enter on the above command will return the "homepage" and list of all jobs currently in the database.
+Simply hitting enter on the above command will return the "homepage" and list of all jobs currently in the database. For legibility you can append the following:
+
+```bash
+--quite --jsonpprintindent 4
+```
 
 ## return payload
 
@@ -84,24 +88,19 @@ The above returns a JSON string
 }
 ```
 
-which defines the set of jobs that have been managed and exist in the ``pman`` database. By creating correct paths in the ``get`` directive, the entire dataspace can be explored. For example, the set of data corresponding to one of the jobs:
+which defines the set of jobs that have been managed and exist in the ``pman`` database. By creating correct paths in the ``URL`` directive, the entire dataspace can be explored. For example, the set of data corresponding to one of the jobs is collected by appending:
+
 
 ```bash
-'{  "action": "get",
-        "meta": {
-                "path":        "/20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f"
-        }
-}' --quiet --jsonpprintindent 4
+/20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f --quiet --jsonpprintindent 4
 ```
 
-or even a specific quantum of information in the treespace of that job:
+to the initial ``purl`` directive.
+
+Retrieve a specific quantum of information in the treespace of that job:
 
 ```bash
-'{  "action": "get",
-        "meta": {
-                "path":        "/20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f/end/0/endInfo/0/platform"
-        }
-}' --quiet --jsonpprintindent 4
+20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f/end/0/endInfo/0/platform --quite --jsonpprintindent 4
 ```
 
 _--30--_
