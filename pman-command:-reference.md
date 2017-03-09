@@ -116,6 +116,8 @@ Now, copy paste one of the following into the same line (and press enter!)
 
 ### compound statements
 
+Compound statements are a string of statements executed in series, joined via ``;``. In the context of ``pman`` the entire compound statement is considered a single entity; however the status of individual components is captured and returned in the ``end.returncode``.
+
 #### run
 
 ```bash
