@@ -40,7 +40,7 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``get``
 
-### Start prefix
+### ``purl`` prefix
 
 Start the ``purl`` command with
 
