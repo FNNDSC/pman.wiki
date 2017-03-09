@@ -51,7 +51,7 @@ and finish with the relevant ``msg`` payload:
 
 to start the ``sleep`` process.
 
-## check on process while sleeping
+## check on process while it runs...
 
 Now, copy paste above ``purl`` prefix and use as ``msg`` payload:
 
