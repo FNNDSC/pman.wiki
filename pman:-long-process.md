@@ -135,38 +135,25 @@ This time the return JSON contains:
     }
 ```
 
+## Interrupted process
+
+Let us now simulate an interrupted/failed process. As before we will start a ``sleep`` process, but before it terminates normally, we will explicitly kill it.
+
+First, start a new sleep process with the following ``msg`` payload:
 
 ```bash
-'{  "action": "done",
+'{  "action": "run",
         "meta": {
-                "key":          "jid",
-                "value":        "cal-job-1234"
+                "cmd":      "sleep 60",
+                "auid":     "rudolphpienaar",
+                "jid":      "sleep-died",
+                "threaded": true
         }
-}' --quiet --jsonpprintindent 4  
+}' --quiet --jsonpprintindent 4 
 ```
 
-#### info
+Note we are giving a different ``jid`` and making the ``sleep`` want to run for ``60`` seconds.
 
-```bash
-'{  "action": "info",
-        "meta": {
-                "key":          "jid",
-                "value":        "cal-job-1234",
-                "path":         "/"
-        }
-}' --quiet --jsonpprintindent 4  
-```
-
-#### quit
-
-```bash
-'{  "action": "quit",
-    "meta": {
-                "when":         "now",
-                "saveDB":       true
-            }
-}' --quiet --jsonpprintindent 4
-```
 
 --30--
 
