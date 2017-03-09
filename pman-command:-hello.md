@@ -50,7 +50,7 @@ Append (copy/paste) the following to the ``purl`` prefix command above and hit e
                  "askAbout":     "sysinfo",
                  "echoBack":     "Hi there!"
          }
- }' 
+ }' --quiet --jsonpprintindent 4 
 ```
 
 # return payload
