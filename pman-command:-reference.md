@@ -42,6 +42,17 @@ simple copy/paste the above line into a terminal. Do not press enter!
 
 Now, copy paste one of the following into the same line (and press enter!)
 
+#### get
+
+```bash
+'{  "action": "get",
+        "meta": {
+                "path":        "/"
+        }
+}
+' --quiet --jsonpprintindent 4      
+```
+
 #### run
 
 ```bash
