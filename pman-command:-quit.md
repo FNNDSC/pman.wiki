@@ -42,16 +42,23 @@ The ``when`` indicates a time delay, in this case right now, and the ``saveDB`` 
 
 ## ``quit``
 
-Assuming satisfied preconditions, let's just quit.
+### ``purl`` prefix
+
+Start the ``purl`` command with
 
 ```bash
-purl --content-type application/vnd.collection+json \                                                
- --content-type application/vnd.collection+json \
- --verb POST \
- --raw \
- --http 172.17.0.2:5010/api/v1/cmd \
- --jsonwrapper 'payload' \
- --msg \
+purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+```
+
+simple copy/paste the above line into a terminal. Do not press enter!
+
+### ``msg`` suffix
+
+Just quit already! When? Now! Save the Database before quitting? Yes!
+
+Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
+
+```
 '{  "action": "quit",
     "meta": {
                 "when":         "now",
@@ -90,10 +97,6 @@ The above call returns the JSON string:
 }
 ```
 with the result that the remote ``pman`` service has shutdown gracefully.
-
-## notes
-
-This job probably had already finished by the time `purl` had written the above to the terminal. 
 
 --30--
 
