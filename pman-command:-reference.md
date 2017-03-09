@@ -117,7 +117,7 @@ Now, copy paste one of the following into the same line (and press enter!)
 ### compound statements
 
 ```bash
-`{  "action": "run",
+'{  "action": "run",
         "meta": {
                 "cmd":      "cal 7 1970; sleep 10; cal 7 2070",
                 "auid":     "rudolphpienaar",
