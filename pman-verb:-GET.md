@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This page describes the behavior of the REST verb ``GET` in the context of ``pman``. It is used to simply ``get`` information from the ``pman`` database / datatree and is directly analogous to the ``get`` command in the ``POST`` verb form. In the ``GET`` verb form, however, the path to retrieve is directly specified in the ``http`` ``URL``.
+This page describes the behavior of the REST verb ``GET`` in the context of ``pman``. It is used to simply ``get`` information from the ``pman`` database / datatree and is directly analogous to the ``get`` command in the ``POST`` verb form. In the ``GET`` verb form, however, the path to retrieve is directly specified in the ``http`` ``URL``.
 
 ## Preconditions
 
