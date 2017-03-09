@@ -82,8 +82,4 @@ The above call returns the JSON string:
 }
 ```
 
-## notes
-
-This job probably had already finished by the time `purl` had written the above to the terminal. 
-
 --30--
