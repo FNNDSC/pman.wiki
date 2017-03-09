@@ -116,6 +116,8 @@ Now, copy paste one of the following into the same line (and press enter!)
 
 ### compound statements
 
+#### run
+
 ```bash
 '{  "action": "run",
         "meta": {
@@ -124,7 +126,41 @@ Now, copy paste one of the following into the same line (and press enter!)
                 "jid":      "compound-cal",
                 "threaded": true
         }
-}'
+}' --quiet --jsonpprintindent 4
+```
+
+#### status
+
+```bash
+'{  "action": "status",
+        "meta": {
+                "key":          "jid",
+                "value":        "compound-cal"
+        }
+}' --quiet --jsonpprintindent 4  
+```
+
+#### run with broken job!
+
+```bash
+'{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970; ls /home ; sleep 10 ; ls /tmpp; sleep 5; cal 7 2070",
+                "auid":     "rudolphpienaar",
+                "jid":      "compound-cal2",
+                "threaded": true
+        }
+}' --quiet --jsonpprintindent 4
+```
+
+#### status
+```bash
+'{  "action": "status",
+        "meta": {
+                "key":          "jid",
+                "value":        "compound-cal2"
+        }
+}' --quiet --jsonpprintindent 4  
 ```
 
 --30--
