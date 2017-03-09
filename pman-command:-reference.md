@@ -42,6 +42,19 @@ simple copy/paste the above line into a terminal. Do not press enter!
 
 Now, copy paste one of the following into the same line (and press enter!)
 
+#### run
+
+```bash
+'{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970",
+                "auid":     "rudolphpienaar",
+                "jid":      "cal-job-1234",
+                "threaded": true
+        }
+}'
+```
+
 #### search
 
 ```bash
@@ -99,6 +112,19 @@ Now, copy paste one of the following into the same line (and press enter!)
                 "saveDB":       true
             }
 }' --quiet --jsonpprintindent 4
+```
+
+### compound statements
+
+```bash
+`{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970; sleep 10; cal 7 2070",
+                "auid":     "rudolphpienaar",
+                "jid":      "compound-cal",
+                "threaded": true
+        }
+}'
 ```
 
 --30--
