@@ -108,11 +108,11 @@ which should return
 }
 ```
 
-Note that the ``l_status`` is returned as ``started``. 
+Note that the ``l_status`` is returned as ``started``. Note also that the ``0.end->returncode`` list is empty, denoting that the process has not ended.
 
 #### end status
 
-As before, copy paste the ``purl`` prefix and use the same ``msg`` payload:
+Once the job has finished, we can ask for its status. As before, copy paste the ``purl`` prefix and use the same ``msg`` payload:
 
 ```bash
 '{  "action": "status",
@@ -126,9 +126,13 @@ As before, copy paste the ``purl`` prefix and use the same ``msg`` payload:
 This time the return JSON contains:
 
 ```json
+    "d_ret": {
+      ...
       "l_status": [
             "finishedSuccessfully"
         ]
+      ...
+    }
 ```
 
 
