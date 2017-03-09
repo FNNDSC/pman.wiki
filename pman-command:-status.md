@@ -116,9 +116,5 @@ The above call returns the JSON string:
 
 with the end job status in ``l_status``.
 
-## notes
-
-This job probably had already finished by the time `purl` had written the above to the terminal. 
-
---30--
+_--30--_
 
