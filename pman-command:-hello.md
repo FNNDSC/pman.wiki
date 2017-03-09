@@ -28,42 +28,29 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``hello``
 
-Transmit the above ``msg`` payload using ``purl``:
+### ``purl`` prefix
+
+Start the ``purl`` command with
 
 ```bash
-purl --content-type application/vnd.collection+json \                                                
- --content-type application/vnd.collection+json \
- --verb POST \
- --raw \
- --http 172.17.0.2:5010/api/v1/cmd \
- --jsonwrapper 'payload' \
- --msg \
+purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+```
+
+simple copy/paste the above line into a terminal. Do not press enter!
+
+### ``msg`` suffix
+
+Assuming satisfied preconditions, let's say ``hello`` to ``pman``. It will echo back some facts about the machine on which is it running.
+
+Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
+
+```
  '{  "action": "hello",
          "meta": {
                  "askAbout":     "sysinfo",
                  "echoBack":     "Hi there!"
          }
  }' 
-```
-
-In the terminal running `purl` you'll see a considerable amount of traffic. To only show a final JSON string output, append a `--quiet` to the command to turn off all logging noise and only show the final payload and to pretty print the JSON string add `--jsonpprintindent 4`.
-
-In such a case the command becomes
-
-```bash
-purl --content-type application/vnd.collection+json \                                                
- --content-type application/vnd.collection+json \
- --verb POST \
- --raw \
- --http 172.17.0.2:5010/api/v1/cmd \
- --jsonwrapper 'payload' \
- --msg \
- '{  "action": "hello",
-         "meta": {
-                 "askAbout":     "sysinfo",
-                 "echoBack":     "Hi there!"
-         }
- }' --quite --jsonpprintindent 4
 ```
 
 # return payload
