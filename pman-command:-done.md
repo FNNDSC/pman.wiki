@@ -41,16 +41,23 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``done``
 
-Assuming satisfied preconditions, let's search for the ``done`` information about a process. For example, let's ask for the ``done`` state of the app with ``jid`` of ``cal-job-1234``:
+### ``purl`` prefix
+
+Start the ``purl`` command with
 
 ```bash
-purl --content-type application/vnd.collection+json \                                                
- --content-type application/vnd.collection+json \
- --verb POST \
- --raw \
- --http 172.17.0.2:5010/api/v1/cmd \
- --jsonwrapper 'payload' \
- --msg \
+purl --content-type application/vnd.collection+json  --verb POST  --raw  --http 172.17.0.2:5010/api/v1/cmd  --jsonwrapper 'payload'  --msg \
+```
+
+simple copy/paste the above line into a terminal. Do not press enter!
+
+### ``msg`` suffix
+
+Assuming satisfied preconditions, let's search for the ``done`` information about a process. For example, let's ask for the ``done`` state of the app with ``jid`` of ``cal-job-1234``:
+
+Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
+
+```
 '{  "action": "done",
         "meta": {
                 "key":          "jid",
