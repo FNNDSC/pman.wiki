@@ -58,7 +58,7 @@ Just quit already! When? Now! Save the Database before quitting? Yes!
 
 Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
 
-```
+```bash
 '{  "action": "quit",
     "meta": {
                 "when":         "now",
