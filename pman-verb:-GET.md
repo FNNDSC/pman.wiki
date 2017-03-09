@@ -47,7 +47,7 @@ Assuming satisfied preconditions, let's simply ``get`` some elements directly fr
 Simply hitting enter on the above command will return the "homepage" and list of all jobs currently in the database. For legibility you can append the following:
 
 ```bash
---quite --jsonpprintindent 4
+--quiet --jsonpprintindent 4
 ```
 
 ## return payload
