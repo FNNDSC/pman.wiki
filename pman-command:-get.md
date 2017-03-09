@@ -61,8 +61,7 @@ Append (copy/paste) the following to the ``purl`` prefix command above and hit e
         "meta": {
                 "path":        "/"
         }
-}
-' --quiet --jsonpprintindent 4      
+}' --quiet --jsonpprintindent 4      
 ```
 
 
