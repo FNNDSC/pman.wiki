@@ -44,7 +44,7 @@ Assuming satisfied preconditions, let's say ``hello`` to ``pman``. It will echo 
 
 Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
 
-```
+```bash
  '{  "action": "hello",
          "meta": {
                  "askAbout":     "sysinfo",
