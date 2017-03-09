@@ -92,7 +92,7 @@ which defines the set of jobs that have been managed and exist in the ``pman`` d
 
 
 ```bash
-/20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f --quiet --jsonpprintindent 4
+20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f --quiet --jsonpprintindent 4
 ```
 
 to the initial ``purl`` directive.
