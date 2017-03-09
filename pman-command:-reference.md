@@ -33,7 +33,7 @@ pman --raw 1 --http  --port 5010 --listeners 12
 Start the ``purl`` command with
 
 ```bash
-purl --content-type application/vnd.collection+json --content-type application/vnd.collection+json  --verb POST  --raw  --http 172.17.0.2:5010/api/v1/cmd  --jsonwrapper 'payload'  --msg \
+purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 ```
 
 simple copy/paste the above line into a terminal. Do not press enter!
