@@ -37,7 +37,7 @@ There is no ``msg`` payload for a ``GET`` verb.
 Start the ``purl`` command with
 
 ```bash
-purl --content-type application/vnd.collection+json  --verb GET --raw  --http 172.17.0.2:5010/api/v1/
+purl --verb GET --raw  --http 172.17.0.2:5010/api/v1/
 ```
 
 simple copy/paste the above line into a terminal. Do not press enter!
