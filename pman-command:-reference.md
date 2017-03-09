@@ -165,5 +165,27 @@ Compound statements are a string of statements executed in series, joined via ``
 }' --quiet --jsonpprintindent 4  
 ```
 
+#### run with ``&&``
+
+```bash
+'{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970 && ls /home && sleep 10 && ls /tmpp && sleep 5; cal 7 2070",
+                "auid":     "rudolphpienaar",
+                "jid":      "compound-cal3",
+                "threaded": true
+        }
+}' --quiet --jsonpprintindent 4
+```
+#### status
+```bash
+'{  "action": "status",
+        "meta": {
+                "key":          "jid",
+                "value":        "compound-cal3"
+        }
+}' --quiet --jsonpprintindent 4  
+```
+
 --30--
 
