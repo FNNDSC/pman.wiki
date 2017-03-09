@@ -175,7 +175,6 @@ kill -9 1202
 Now, let's query the status of this process from ``pman``. Send the following ``msg`` payload:
 
 ```bash
-```bash
 '{  "action": "status",
         "meta": {
                 "key":          "jid",
