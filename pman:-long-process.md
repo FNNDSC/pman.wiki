@@ -144,7 +144,7 @@ First, start a new sleep process with the following ``msg`` payload:
 ```bash
 '{  "action": "run",
         "meta": {
-                "cmd":      "sleep 60",
+                "cmd":      "sleep 300",
                 "auid":     "rudolphpienaar",
                 "jid":      "sleep-died",
                 "threaded": true
@@ -152,7 +152,23 @@ First, start a new sleep process with the following ``msg`` payload:
 }' --quiet --jsonpprintindent 4 
 ```
 
-Note we are giving a different ``jid`` and making the ``sleep`` want to run for ``60`` seconds.
+Note we are giving a different ``jid`` and making the ``sleep`` want to run for ``300`` seconds (i.e. ``5`` minutes). Once transmitted, and on the machine that is running ``pman``, check for the ``sleep`` process in the process table,
+
+```bash
+$>ps -Af | grep sleep
+```
+
+and kill it from the command line (using of course the correct PID for your example)
+
+```bash
+$>kill -9 
+```
+
+Note in the terminal (or log file) for the ``pman`` process, you should see
+
+```bash
+```
+
 
 
 --30--
