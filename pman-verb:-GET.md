@@ -10,7 +10,7 @@ This page describes the behavior of the REST verb ``GET` in the context of ``pma
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
-pman --raw 1 --http  --port 5010 --listeners 12
+pman --raw 1 --http --port 5010 --listeners 12
 ```
 
 * This page assumes that a previous run has been managed with parameters
@@ -37,7 +37,7 @@ There is no ``msg`` payload for a ``GET`` verb.
 Start the ``purl`` command with
 
 ```bash
-purl --verb GET --raw  --http 172.17.0.2:5010/api/v1/
+purl --verb GET --raw --http 172.17.0.2:5010/api/v1/
 ```
 
 simple copy/paste the above line into a terminal. Do not press enter!
