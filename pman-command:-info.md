@@ -58,7 +58,7 @@ Assuming satisfied preconditions, let's search for the ``info`` information abou
 
 Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
 
-```
+```bash
 '{  "action": "info",
         "meta": {
                 "key":          "jid",
