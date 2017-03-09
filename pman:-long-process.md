@@ -155,19 +155,35 @@ First, start a new sleep process with the following ``msg`` payload:
 Note we are giving a different ``jid`` and making the ``sleep`` want to run for ``300`` seconds (i.e. ``5`` minutes). Once transmitted, and on the machine that is running ``pman``, check for the ``sleep`` process in the process table,
 
 ```bash
-$>ps -Af | grep sleep
+ps -Af | grep sleep
 ```
-
-and kill it from the command line (using of course the correct PID for your example)
+ 
+which should return something like:
 
 ```bash
-$>kill -9 
+rudolph+  1202   826  0 10:11 ?        00:00:00 /bin/sh -c sleep 300
+rudolph+  1203  1202  0 10:11 ?        00:00:00 sleep 300
+rudolph+  1205   867  0 10:11 ?        00:00:00 grep sleep
 ```
 
-Note in the terminal (or log file) for the ``pman`` process, you should see
+of course, your PIDs will be different. Now kill the ``sleep`` from the command line (using of course the correct PID for your example)
 
 ```bash
+kill -9 1202
 ```
+
+Now, let's query the status of this process from ``pman``. Send the following ``msg`` payload:
+
+```bash
+```bash
+'{  "action": "status",
+        "meta": {
+                "key":          "jid",
+                "value":        "sleep-died"
+        }
+}' --quiet --jsonpprintindent 4  
+```
+
 
 
 
