@@ -30,4 +30,6 @@ REST purists will note that communicating with ``pman`` is not _pure_ REST, but 
 
 Since translating the current packet/payload scheme into URL type format should be straightforward, future versions of ``pman`` are projected to be more fully REST compliant.
 
+Having said that, ``pman`` does service ``GET`` requests, and the URL defines a location in the database space. In this model, there is a one-to-one correspondence between the URL data location and the data base as represented in the filesystem.
+
 _--30--_
