@@ -102,7 +102,17 @@ The above returns a JSON string
 }
 ```
 
-which defines the set of jobs that have been managed and exist in the ``pman`` database. By creating correct paths in the ``get`` directive, the entire dataspace can be explored:
+which defines the set of jobs that have been managed and exist in the ``pman`` database. By creating correct paths in the ``get`` directive, the entire dataspace can be explored. For example, the set of data corresponding to one of the jobs:
+
+```bash
+'{  "action": "get",
+        "meta": {
+                "path":        "/20170309101124.645898_fc21bad8-6044-4a4f-9e60-3176912e141f"
+        }
+}' --quiet --jsonpprintindent 4
+```
+
+or even a specific quantum of information in the treespace of that job:
 
 ```bash
 '{  "action": "get",
