@@ -124,16 +124,9 @@ The above returns a JSON string
 }
 ```
 
-Here, the `stdout` is embedded in the `d_ret` record. Notice that the formatting is lost, but we can regenerate this with some shell piping:
+Here, the `stdout` is embedded in the `d_ret` record. Notice that the formatting is lost, but we can regenerate this with some shell piping. Pipe the above through some ``grep``, ``awk``, and ``xargs``:
 
 ```bash
-purl --content-type application/vnd.collection+json \                                                
- --content-type application/vnd.collection+json \
- --verb POST \
- --raw \
- --http 172.17.0.2:5010/api/v1/cmd \
- --jsonwrapper 'payload' \
- --msg \
 '{  "action": "search",
         "meta": {
                 "key":          "jid",
@@ -160,16 +153,9 @@ Su Mo Tu We Th Fr Sa
 
 The important points to note in this query are the `meta` parameters to the `search` command. Essentially we asked `pman` to search for a hit with a `jid` (job-ID) of `cal-job-1234` (which was the `jid` we specified when we contacted `pman` originally). The job hit will contain a lot of information. We can prune this a bit by asking for a specific subset, specified by the `job`, `when`, and `field` parameters as shown.
 
-Try the same query using 
+Using the ``purl`` prefix, try the same query using 
 
 ```bash
-purl --content-type application/vnd.collection+json \                                                
- --content-type application/vnd.collection+json \
- --verb POST \
- --raw \
- --http 172.17.0.2:5010/api/v1/cmd \
- --jsonwrapper 'payload' \
- --msg \
 '{  "action": "search",
         "meta": {
                 "key":          "jid",
@@ -214,7 +200,7 @@ The above call returns the JSON string:
 Using the core base call of
 
 ```bash
-purl --content-type application/vnd.collection+json --content-type application/vnd.collection+json  --verb POST  --raw  --http 172.17.0.2:5010/api/v1/cmd  --jsonwrapper 'payload'  --msg \
+purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 ```
 
 experiment with the following ``msg`` payloads:
@@ -252,10 +238,4 @@ experiment with the following ``msg`` payloads:
 }' --quiet --jsonpprintindent 4 
 
 ```
-
-
-## notes
-
-This job probably had already finished by the time `purl` had written the above to the terminal. 
-
 _--30--_
