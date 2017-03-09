@@ -24,4 +24,10 @@ To search for a process, see [here](https://github.com/FNNDSC/pman/wiki/pman-com
 
 ``pman`` maintains a human-friendly/readable database of jobs and history, typically in the ``/tmp/pman`` directory of the machine on which it is run.
 
+## REST-_like_!
+
+REST purists will note that communicating with ``pman`` is not _pure_ REST, but rather REST-_like_. For example, querying ``pman`` is almost always done with ``POST`` requests as opposed to using ``GET`` verbs. The reason for this is partially historical and partially expedience. Information between the server and client is communicated in a JSON message payload and not really the ``http`` URL. 
+
+Since translating the current packet/payload scheme into URL type format should be straightforward, future versions of ``pman`` are projected to be more fully REST compliant.
+
 _--30--_
