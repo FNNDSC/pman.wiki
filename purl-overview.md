@@ -12,37 +12,40 @@ See the main page [here](https://github.com/FNNDSC/pman).
 
 ## Startup
 
-Starting `purl` is simply a case of typing it on the command line with appropriate flags:
+Starting `purl` is simply a case of typing it on the command line with appropriate flags. Use
 
 ```bash
-purl
+purl -h
 ```
+
+for some quick help.
 
 ## Flags
 
-* `--ip=X.X.X.X`
-   
-   The IP of this service (i.e. the host on which the service is running). `pfioh` will self-discover this if not specified. To limit communication only from `localhost` set this to `localhost`.
+* -h, --help            
+  show this help message and exit
+  
+* --msg MSG             
+  Message to send to `pman`, `pfioh` or similar listener. **Note this MUST be JSON formatted**!
 
-* `--port=5055`
+  --verb VERB           REST verb.
+  --http HTTP           HTTP string: <IP>[:<port>]</some/path/>
+  --ip IP               IP of REST server.
+  --port PORT           Port on REST server.
+  --auth AUTH           user:passwd authorization
+  --jsonwrapper JSONWRAPPER
+                        wrap msg in optional field
+  --quiet               if specified, only echo final JSON output returned
+                        from server
+  --raw                 if specified, do not wrap return data from remote call
+                        in json field
+  --oneShot             if specified, transmit a shutdown ctl to the remote
+                        service after event
+  --man MAN             request help: --man commands
+  --content-type CONTENTTYPE
+                        content type
+  --jsonpprintindent JSONPPRINTINDENT
+                        pretty print json-formatted payloads
 
-   The port on which to run. Defaults to `5055`.
-
-* `--quiet`
-
-   A boolean flag. If specified, run quietly, i.e. no debug/logging info to host terminal.
-
-* `--man <command>`
-
-   Not yet implemented.
-
-* `--forever`
-
-   A boolean flag. Default is `true`. If `true` the service runs effectively forever, or until explicitly told to shut down. In `false` mode, service will service one request and then self-shutdown.
-
-
-## Transfer modes
-
-`pfioh` is typically used to transfer files (and directories) from one host to another. This payload is zipped and unzipped as necessary. Other than zip type transfer, `pman` also allows for `copy` and `symlink` type transfers (only useful in a NFS type filesystem).
 
 _--30--_
