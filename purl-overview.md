@@ -4,13 +4,19 @@
 
 `purl` is a command line app that sends `http` formatted payloads to a remote service, similar conceptually to and in some respects a poor man's [curl](https://curl.haxx.se/).
 
+`purl` has some hidden goodies that make it well suited, however, for comms with `pman` and `pfioh`; although generically `purl` can be a drop-in replacement for `curl` in many `http` type uses.
+
 ## Installation / setup
 
 See the main page [here](https://github.com/FNNDSC/pman).
 
 ## Startup
 
-See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup).
+Starting `purl` is simply a case of typing it on the command line with appropriate flags:
+
+```bash
+purl
+```
 
 ## Flags
 
