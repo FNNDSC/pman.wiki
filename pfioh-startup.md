@@ -53,7 +53,7 @@ When started as above, the terminal should display something like:
                                               1
 ```
 
-Note in the above example the service is listening on host `172.17.0.2:5010` which will be used in all subsequent examples.
+Note in the above example the service is listening on host `172.17.0.2:5055` which will be used in all subsequent examples.
 
 
 
