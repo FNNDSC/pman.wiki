@@ -1,42 +1,41 @@
-# ``pman`` command: ``info``
+# ``pfioh`` command: ``pushPath``
 
 ## Abstract
 
-This page describes the ``info`` command to ``pman``. It is used to return the contents of the ``startInfo`` and ``endInfo`` fields of the underlying ``crunner`` process.
+This page describes the ``pushPath`` command to ``pfioh``. It is used to ``push`` a directory tree to a remote server. In this example, the tree is zipped up at the source, and then unzipped on the remote server.
 
 ## Preconditions
 
-* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
-* Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
+* This page assumes that ``pfioh`` is listening on: ``172.17.0.2:5055``.
+* Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup) for more info):
 
 ```bash
-pman --raw 1 --http  --port 5010 --listeners 12
-```
-
-* This page assumes that a previous run has been managed with parameters
-
-```json
-{  "action": "run",
-        "meta": {
-                "cmd":      "cal 7 1970",
-                "auid":     "rudolphpienaar",
-                "jid":      "cal-job-1234",
-                "threaded": true
-        }
-}
+pfioh --forever
 ```
 
 ## ``msg`` summary ##
 
-The ``msg`` payload of the REST interaction with ``pman`` is:
+The ``msg`` payload of the REST interaction with ``pfioh`` is:
 
 ```json
-{  "action": "info",
-        "meta": {
-                "key":          "jid",
-                "value":        "cal-job-1234",
-                "path":         "/"
+{  "action": "pushPath",
+    "meta": {
+        "remote": {
+            "path":         "/tmp"
+        },
+        "local": {
+            "path":         "/neuro/users/rudolphpienaar/src/pman"
+        },
+        "transport": {
+            "mechanism":    "compress",
+            "compress": {
+                "encoding": "base64",
+                "archive":  "zip",
+                "unpack":   true,
+                "cleanup":  true
+            }
         }
+    }
 }
 ```
 
