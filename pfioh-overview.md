@@ -18,13 +18,21 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup).
    
    The IP of this service (i.e. the host on which the service is running). `pfioh` will self-discover this if not specified. To limit communication only from `localhost` set this to `localhost`.
 
-* `--port=5055`: The port on which to run. Defaults to `5055`.
+* `--port=5055`
 
-* `--quiet`: A boolean flag. If specified, run quietly, i.e. no debug/logging info to host terminal.
+   The port on which to run. Defaults to `5055`.
 
-* `--man <command>`: Not yet implemented.
+* `--quiet`
 
-* `--forever``: A boolean flag. Default is `true`. If `true` the service runs effectively forever, or until explicitly told to shut down. In `false` mode, service will service one request and then self-shutdown.
+   A boolean flag. If specified, run quietly, i.e. no debug/logging info to host terminal.
+
+* `--man <command>`
+
+   Not yet implemented.
+
+* `--forever``
+
+   A boolean flag. Default is `true`. If `true` the service runs effectively forever, or until explicitly told to shut down. In `false` mode, service will service one request and then self-shutdown.
 
 ## Transfer modes
 
