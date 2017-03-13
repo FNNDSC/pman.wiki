@@ -1,4 +1,4 @@
-# ``pfioh`` command: ``pushPath``
+# ``pfioh`` command: ``pushPath`` (``zip``)
 
 ## Abstract
 
