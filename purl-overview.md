@@ -22,30 +22,41 @@ for some quick help.
 
 ## Flags
 
-* -h, --help            
+* `-h, --help`            
   show this help message and exit
   
-* --msg MSG             
+* `--msg MSG`             
   Message to send to `pman`, `pfioh` or similar listener. **Note this MUST be JSON formatted**!
 
-  --verb VERB           REST verb.
-  --http HTTP           HTTP string: <IP>[:<port>]</some/path/>
-  --ip IP               IP of REST server.
-  --port PORT           Port on REST server.
-  --auth AUTH           user:passwd authorization
-  --jsonwrapper JSONWRAPPER
-                        wrap msg in optional field
-  --quiet               if specified, only echo final JSON output returned
-                        from server
-  --raw                 if specified, do not wrap return data from remote call
-                        in json field
-  --oneShot             if specified, transmit a shutdown ctl to the remote
-                        service after event
-  --man MAN             request help: --man commands
-  --content-type CONTENTTYPE
-                        content type
-  --jsonpprintindent JSONPPRINTINDENT
-                        pretty print json-formatted payloads
+*  `--verb VERB`           
+   REST verb to use. Defaults to GET.
+
+* `--http HTTP`           
+   URL or HTTP string: <IP>[:<port>]</some/path/> of remote service.
+
+*  `--auth AUTH`           
+   user:passwd authorization
+ 
+* `--jsonwrapper JSONWRAPPER`
+   wrap msg in optional outer containing JSONWRAPPER layer.
+
+*  `--quiet`
+   if specified, only echo final JSON output returned from server
+  
+* `--raw`
+  if specified, do not wrap return data from remote call in json field
+  
+* `--oneShot`
+   if specified, transmit a shutdown ctl to the remote service after event. This basically shuts down the remote service once it has responded to this request. Only valid for `pfioh` remote services.
+
+*  `--man MAN`             
+   request help: --man commands
+  
+* `--content-type CONTENTTYPE`
+   content type
+  
+* `--jsonpprintindent JSONPPRINTINDENT`
+   pretty print json-formatted payloads
 
 
 _--30--_
