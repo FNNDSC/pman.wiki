@@ -92,64 +92,53 @@ The above call returns the JSON string:
             "msg": "Check on remote path successful.",
             "response": {
                 "isdir": true,
-                "isfile": false,
-                "status": true
+                "status": true,
+                "isfile": false
             },
-            "timestamp": "2017-03-13 13:36:09.146058",
+            "timestamp": "2017-03-13 14:42:09.973829",
             "status": true
         },
-        "msg": "push OK.",
         "localCheck": {
+            "msg": "Check on local path successful.",
             "check": {
-                "isfile": false,
                 "isdir": true,
-                "status": true
+                "status": true,
+                "isfile": false
             },
             "status": true,
-            "timestamp": "2017-03-13 13:36:09.143503",
-            "msg": "Check on local path successful."
+            "timestamp": "2017-03-13 14:42:09.969986"
         },
+        "status": true,
+        "msg": "unzip operation successful",
         "compress": {
-            "msg": "push OK.",
-            "local": {
-                "encoding": {
-                    "msg": "Encode successful",
-                    "fileProcessed": "a20eebf8-9788-456b-8ea9-d33b842ca60e.zip.b64",
-                    "status": true
+            "remoteServer": {
+                "size": "1,372,100",
+                "msg": "PULL successful",
+                "response": "<truncated>",
+                "timestamp": "2017-03-13 14:42:10.235504",
+                "status": true
+            },
+            "localOp": {
+                "unzip": {
+                    "path": "/tmp",
+                    "msg": "unzip operation successful",
+                    "fileProcessed": "/tmp/sbin.zip",
+                    "status": true,
+                    "timestamp": "2017-03-13 14:42:10.302147",
+                    "filesize": "1,028,681",
+                    "zipmode": "r"
                 },
-                "zip": {
-                    "fileProcessed": "a20eebf8-9788-456b-8ea9-d33b842ca60e.zip",
-                    "filesize": "1,028,644",
-                    "msg": "zip operation successful",
-                    "path": "/usr/sbin",
-                    "zipmode": "w",
+                "decode": {
+                    "msg": "Decode successful",
+                    "fileProcessed": "/tmp/sbin.zip",
                     "status": true
                 }
             },
             "status": true,
-            "remoteServer": {
-                "stdout": {
-                    "User-agent": "PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3",
-                    "decode": {},
-                    "unzip": {
-                        "fileProcessed": "/tmp/sbin.zip",
-                        "filesize": "1,028,644",
-                        "msg": "unzip operation successful",
-                        "path": "/tmp",
-                        "zipmode": "r",
-                        "status": true
-                    },
-                    "msg": "unzip operation successful",
-                    "status": true
-                },
-                "msg": "push OK.",
-                "status": true
-            }
-        },
-        "status": true
+            "msg": "unzip operation successful"
+        }
     }
 }
-
 ```
 
 --30--
