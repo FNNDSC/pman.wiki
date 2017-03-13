@@ -140,7 +140,7 @@ The above call returns the JSON string:
     }
 }
 ```
-## oneShot
+## `oneShot`
 
 If `--oneShot` is passed to `purl`, then a server control message is transmitted after the file IO event that effectively shuts down the remote server:
 
