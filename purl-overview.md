@@ -1,8 +1,8 @@
-# ``pfioh`` overview
+# ``purl`` overview
 
 ## Abstract
 
-`pfioh` is a file transfer service that understands `pman`-like `http` formatted URLs containing `pman`-type JSON `msg` payloads.
+`purl` is a command line app that sends `http` formatted payloads to a remote service, similar conceptually to and in some respects a poor man's [curl](https://curl.haxx.se/).
 
 ## Installation / setup
 
