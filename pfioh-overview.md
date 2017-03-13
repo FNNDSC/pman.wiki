@@ -30,7 +30,7 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup).
 
    Not yet implemented.
 
-* `--forever``
+* `--forever`
 
    A boolean flag. Default is `true`. If `true` the service runs effectively forever, or until explicitly told to shut down. In `false` mode, service will service one request and then self-shutdown.
 
