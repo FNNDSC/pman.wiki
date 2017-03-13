@@ -140,6 +140,32 @@ The above call returns the JSON string:
     }
 }
 ```
+## oneShot
+
+If `--oneShot` is passed to `purl`, then a server control message is transmitted after the file IO event that effectively shuts down the remote server:
+
+```bash
+'{  "action": "pullPath",
+    "meta": {
+        "remote": {
+            "path":         "/usr/sbin"
+        },
+        "local": {
+            "path":         "/tmp"
+        },
+        "transport": {
+            "mechanism":    "compress",
+            "compress": {
+                "encoding": "base64",
+                "archive":  "zip",
+                "unpack":   true,
+                "cleanup":  true
+            }
+        }
+    }
+}' --quiet --jsonpprintindent 4  --oneShot
+```
+
 
 --30--
 
