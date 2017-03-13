@@ -1,8 +1,8 @@
-# ``pfioh`` command: ``pushPath`` (``zip``)
+# ``pfioh`` command: ``pullPath`` (``zip``)
 
 ## Abstract
 
-This page describes the ``pushPath`` command to ``pfioh``. It is used to ``push`` a directory tree to a remote server. In this example, the tree is zipped up at the source, and then unzipped on the remote server.
+This page describes the ``pullPath`` command to ``pfioh``. It is used to ``pull`` a directory tree to a remote server. In this example, the tree is zipped up at the remote server, transferred locally, and then unzipped at the specified local destination.
 
 ## Preconditions
 
@@ -18,13 +18,13 @@ pfioh --forever
 The ``msg`` payload of the REST interaction with ``pfioh`` is:
 
 ```json
-{  "action": "pushPath",
+{  "action": "pullPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "path":         "/usr/sbin"
         },
         "local": {
-            "path":         "/usr/sbin"
+            "path":         "/tmp"
         },
         "transport": {
             "mechanism":    "compress",
@@ -53,18 +53,18 @@ simple copy/paste the above line into a terminal. Do not press enter!
 
 ### ``msg`` suffix
 
-Assuming satisfied preconditions, let's push a directory tree from the machine/host running ``purl`` to the remote machine:
+Assuming satisfied preconditions, let's pull a directory tree from the remote machine/host to the remote local machine:
 
 Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
 
 ```bash
-'{  "action": "pushPath",
+'{  "action": "pullPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "path":         "/usr/sbin"
         },
         "local": {
-            "path":         "/usr/sbin"
+            "path":         "/tmp"
         },
         "transport": {
             "mechanism":    "compress",
@@ -78,7 +78,7 @@ Append (copy/paste) the following to the ``purl`` prefix command above and hit e
     }
 }' --quiet --jsonpprintindent 4  
 ```
-This will push the local ``/usr/sbin`` directory out to the remote machine and unpack to the remote machine's ``/tmp`` directory. Note that the ``zip`` compression will not preserve file mode bits (executable files need to have their execute bit explicitly set again).
+This will pull the remote ``/usr/sbin`` directory to the local machine's ``/tmp`` directory. Note that the ``zip`` compression will not preserve file mode bits (executable files need to have their execute bit explicitly set again).
 
 ## return payload
 
