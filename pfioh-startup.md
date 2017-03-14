@@ -9,7 +9,7 @@ This page provides the ``startup`` instructions for ``pfioh``, as well as what t
 To start the ``pfioh`` service, run
 
 ```bash
-pman --forever
+pfioh --forever
 ```
 
 see the in-line help or the [overview](https://github.com/FNNDSC/pman/wiki/pfioh-overview) for information on each of the passed flags
