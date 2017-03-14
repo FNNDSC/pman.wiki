@@ -55,7 +55,7 @@ Append (copy/paste) the following to the ``purl`` prefix command above and hit e
                 "jid":      "cal-job-1234", \
                 "threaded": true \
         } \
-}' --quiet --jsonpprintindent 4  \
+}' --quiet --jsonpprintindent 4
 ```
 
 ## return payload
