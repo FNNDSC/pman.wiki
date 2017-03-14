@@ -48,13 +48,13 @@ The real purpose of `pman` is to manage processes. Let's send it a simple job, t
 Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
 
 ```bash
-'{  "action": "run", \
-        "meta": { \
-                "cmd":      "cal 7 1970", \
-                "auid":     "rudolphpienaar", \
-                "jid":      "cal-job-1234", \
-                "threaded": true \
-        } \
+'{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970",
+                "auid":     "rudolphpienaar",
+                "jid":      "cal-job-1234",
+                "threaded": true
+        }
 }' --quiet --jsonpprintindent 4
 ```
 
