@@ -18,14 +18,14 @@ pman --raw 1 --http  --port 5010 --listeners 12
 The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ```json
-{  "action": "run",
-        "meta": {
-                "cmd":      "cal 7 1970",
-                "auid":     "rudolphpienaar",
-                "jid":      "cal-job-1234",
-                "threaded": true
-        }
-}
+{  "action": "run", \
+        "meta": { \
+                "cmd":      "cal 7 1970", \
+                "auid":     "rudolphpienaar", \
+                "jid":      "cal-job-1234", \
+                "threaded": true \
+        } \
+} \
 ```
 
 ## ``run``
