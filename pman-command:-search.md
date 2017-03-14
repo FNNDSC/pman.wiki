@@ -62,14 +62,14 @@ Assuming satisfied preconditions, let's search for information about a process. 
 Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
 
 ```bash
-'{  "action": "search", \
-        "meta": { \
-                "key":          "jid", \
-                "value":        "cal-job-1234", \
-                "job":          "0", \
-                "when":         "end", \
-                "field":        "stdout" \
-        } \
+'{  "action": "search",
+        "meta": {
+                "key":          "jid",
+                "value":        "cal-job-1234",
+                "job":          "0",
+                "when":         "end",
+                "field":        "stdout"
+        }
 }' --quiet --jsonpprintindent 4      
 ```
 
