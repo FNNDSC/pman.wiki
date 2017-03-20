@@ -19,18 +19,18 @@ Please see the pages on the right to navigate. Note that these are organized **a
 
 ### run an app
 
-* [``run``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
+* [``run``](https://github.com/FNNDSC/pman/wiki/pman-command:-run): how to ``run`` a process.
 
 ### query
 
-* [``search``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
-* [``done``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
-* [``info``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
-* [``status``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
+* [``search``](https://github.com/FNNDSC/pman/wiki/pman-command:-search): how to ``search`` for a process.
+* [``done``](https://github.com/FNNDSC/pman/wiki/pman-command:-done): how to check if a process is ``done``.
+* [``info``](https://github.com/FNNDSC/pman/wiki/pman-command:-info): how to collect ``info`` on a process.
+* [``status``](https://github.com/FNNDSC/pman/wiki/pman-command:-status): how to get quick ``status`` on a process.
 
 ### reference
 
-* [``reference``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): reference pages.
+* [``reference``](https://github.com/FNNDSC/pman/wiki/pman-command:-reference): reference pages.
 
 
 
