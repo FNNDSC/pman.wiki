@@ -1,32 +1,10 @@
-Welcome to the pman wiki!
+Welcome to the ``pman`` wiki!
 
+This wiki contains documentation on the various core components of this repository:
 
-### Release process notes
+* ``pman``
+* ``pfioh``
+* ``purl``
 
-#### Update package version
+Please see the pages on the right to navigate. Note that these are organized **alphabetically** which is not optimal. We recommend that for ``pman`` you start with the ``hello`` page and then consult:
 
-* README.rst
-* setup.py
-
-```
-# push
-$> git commit -am "v0.9"
-$> git push origin master
-
-# and tag
-$> git tag 0.9
-$> git push origin --tags
-```
-
-#### Check README.rst syntax
-(rstcheck can be installed through pip)
-```
-$> rstcheck README.rst
-```
-
-#### Publish to Pypi
-(twine can be installed through pip)
-```
-$> python setup.py sdist
-$> twine upload dist/pman-0.9.tar.gz
-```
