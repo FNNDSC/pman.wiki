@@ -7,7 +7,7 @@ Please see the pages on the right to navigate. Note that these are organized **a
 
 # ``pypi`` upload
 
-* [``pypi``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): say "hello" to ``pman``.
+* [``pypi``](https://github.com/FNNDSC/pman/wiki/pypi-upload): how to upload a new release to ``pypi``.
 
 # Recommended reading order
 
