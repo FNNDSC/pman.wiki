@@ -15,7 +15,7 @@ Please see the pages on the right to navigate. Note that these are organized **a
 
 ### Simple test
 
-* ``[hello](https://github.com/FNNDSC/pman/wiki/pman)``
+* [hello](https://github.com/FNNDSC/pman/wiki/pman-command:-hello)
 
 ### run an app
 
