@@ -1,13 +1,13 @@
 Welcome to the ``pman`` wiki!
 
 # Overview 
-This wiki contains documentation on the various core components of this repository:
-
-* ``pman``
-* ``pfioh``
-* ``purl``
+This wiki contains documentation on the various core components of this repository as well as ``pipy`` upload instructions.
 
 Please see the pages on the right to navigate. Note that these are organized **alphabetically** which is not optimal. 
+
+# ``pypi`` upload
+
+* [``pypi``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): say "hello" to ``pman``.
 
 # Recommended reading order
 
@@ -19,6 +19,18 @@ Please see the pages on the right to navigate. Note that these are organized **a
 
 ### run an app
 
-* ``run``
+* [``run``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
+
+### query
+
+* [``search``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
+* [``done``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
+* [``info``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
+* [``status``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): how to ``run`` a process.
+
+### reference
+
+* [``reference``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): reference pages.
+
 
 
