@@ -14,9 +14,9 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
 
 ## Flags
 
-* `--ip`
+* `--ip W.X.Y.Z`
 
-IP of service. If not specified, will self-discover host IP. To limit communication only to and from `localhost`, set this to `localhost`.
+(string): IP of service. If not specified, will self-discover host IP. To limit communication only to and from `localhost`, set this to `localhost`.
 
 
 * `--port XXXX`,
