@@ -14,12 +14,12 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
 
 ## Flags
 
-* `--ip W.X.Y.Z`
+* `--ip <W.X.Y.Z>`
 
 (string): IP of service. If not specified, will self-discover host IP. To limit communication only to and from `localhost`, set this to `localhost`.
 
 
-* `--port XXXX`,
+* `--port <WXYZ>`,
 
 (string): The port on which to listen. Defaults to `5010`.
 
@@ -47,7 +47,7 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
 
 (string): In conjunction with --debugToFile, stream debugging info to specified file.
 
-* `--listenerSleep`
+* `--listenerSleep <W.XYZ>`
 
 (string): A delay in each listener loop to prevent busy-wait.
 
