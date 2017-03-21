@@ -27,7 +27,7 @@ docker pull fnndsc/pman
 Then, if you are using a source repo, `cd` to the `docker-bin` dir, and essentially run the identical command using the `pman` helper script:
 
 ```bash
-pman --rawmode 1 --http  --port 5010 --listeners 12
+docker-bin/pman --rawmode 1 --http  --port 5010 --listeners 12
 ```
 
 This helper script essentially does:
