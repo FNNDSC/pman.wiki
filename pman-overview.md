@@ -14,9 +14,10 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
 
 ## Flags
 
-    * ``--ip``
-    IP of service. If not specified, will self-discover host IP. To limit communication only to and from ``localhost``, set this to ``localhost``.
-)
+    * `--ip`
+    IP of service. If not specified, will self-discover host IP. To limit communication only to and from `localhost`, set this to `localhost`.
+
+
 parser.add_argument(
     '--port',
     action  = 'store',
