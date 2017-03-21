@@ -19,7 +19,7 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
 (string): IP of service. If not specified, will self-discover host IP. To limit communication only to and from `localhost`, set this to `localhost`.
 
 
-* `--port <WXYZ>`,
+* `--port <WXYZ>`
 
 (string): The port on which to listen. Defaults to `5010`.
 
@@ -49,7 +49,7 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
 
 * `--listenerSleep <W.XYZ>`
 
-(string): A delay in each listener loop to prevent busy-wait.
+(string): A delay in each listener loop to prevent busy-wait. Defaults to 0.1.
 
 
 ## Running
