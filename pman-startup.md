@@ -9,7 +9,7 @@ This page provides the ``startup`` instructions for ``pman``, as well as what to
 To start the ``pman`` service, run
 
 ```bash
-pman --raw 1 --http  --port 5010 --listeners 12
+pman --rawmode 1 --http  --port 5010 --listeners 12
 ```
 
 see the in-line help or the [overview](https://github.com/FNNDSC/pman/wiki/pman-overview) for information on each of the passed flags
