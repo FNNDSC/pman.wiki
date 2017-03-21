@@ -24,7 +24,7 @@ First, make sure that the latest version of the container is accessible;
 docker pull fnndsc/pman
 ```
 
-Then, if you are using a source repo, `cd` to the `docker-bin` dir, and essentially run the identical command using the `pman` helper script:
+Then, if you are using a source repo, run the shadow helper script (with the same args) from the `docker-bin` dir:
 
 ```bash
 docker-bin/pman --rawmode 1 --http  --port 5010 --listeners 12
