@@ -23,7 +23,7 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
 
 (string): The port on which to listen. Defaults to `5010`.
 
-* `--protocol <protocol>
+* `--protocol <protocol>`
 
 (string): The protocol to use. Defaults to `tcp`.
 
