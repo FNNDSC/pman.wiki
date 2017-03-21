@@ -12,7 +12,7 @@ These are the preconditions that must be satisfied for the page contents to be v
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
-pman --raw 1 --http  --port 5010 --listeners 12
+pman --rawmode 1 --http  --port 5010 --listeners 12
 ```
 
 ## ``msg`` summary
