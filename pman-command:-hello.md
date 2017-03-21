@@ -10,7 +10,7 @@ This page describes the ``hello`` command to ``pman``. It is used to simply test
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
-pman --raw 1 --http  --port 5010 --listeners 12
+pman --rawmode 1 --http  --port 5010 --listeners 12
 ```
 
 ## ``msg`` summary
