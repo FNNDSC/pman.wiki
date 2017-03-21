@@ -6,10 +6,34 @@ This page provides the ``startup`` instructions for ``pman``, as well as what to
 
 ## Startup
 
-To start the ``pman`` service, run
+The ``pman`` service can be started either "on the metal" (i.e. assuming a local installation) or via a dockerized container. 
+
+### Local installation "on the metal"
+
+To start the ``pman`` service assuming a local installation, run
 
 ```bash
 pman --rawmode 1 --http  --port 5010 --listeners 12
+```
+
+### From a docker container
+
+First, make sure that the latest version of the container is accessible;
+
+```bash
+docker pull fnndsc/pman
+```
+
+Then, if you are using a source repo, `cd` to the `docker-bin` dir, and essentially run the identical command using the `pman` helper script:
+
+```bash
+pman --rawmode 1 --http  --port 5010 --listeners 12
+```
+
+This helper script essentially does:
+
+```bash
+docker run --name pman -v /home:/Users --rm -ti fnndsc/pman pman --rawmode 1 --http --port 5010 --listeners 12
 ```
 
 see the in-line help or the [overview](https://github.com/FNNDSC/pman/wiki/pman-overview) for information on each of the passed flags
