@@ -14,6 +14,66 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pman-startup).
 
 ## Flags
 
+    * ``--ip``
+    IP of service. If not specified, will self-discover host IP. To limit communication only to and from ``localhost``, set this to ``localhost``.
+)
+parser.add_argument(
+    '--port',
+    action  = 'store',
+    dest    = 'port',
+    default = '5010',
+    help    = 'Port to use.'
+)
+parser.add_argument(
+    '--protocol',
+    action  = 'store',
+    dest    = 'protocol',
+    default = 'tcp',
+    help    = 'Protocol to use.'
+)
+parser.add_argument(
+    '--rawmode',
+    action  = 'store',
+    dest    = 'raw',
+    default = '1',
+    help    = 'Router raw mode.'
+)
+parser.add_argument(
+    '--listeners',
+    action  = 'store',
+    dest    = 'listeners',
+    default = '1',
+    help    = 'Number of listeners.'
+)
+parser.add_argument(
+    '--http',
+    action  = 'store_true',
+    dest    = 'http',
+    default = False,
+    help    = 'Send HTTP formatted replies.'
+)
+parser.add_argument(
+    '--debugToFile',
+    action  = 'store_true',
+    dest    = 'debugToFile',
+    default = False,
+    help    = 'If true, stream debugging info to file.'
+)
+parser.add_argument(
+    '--debugFile',
+    action  = 'store',
+    dest    = 'debugFile',
+    default = '%s/tmp/debug-pman.log' % os.environ['HOME'],
+    help    = 'In conjunction with --debugToFile, stream debugging info to specified file.'
+)
+parser.add_argument(
+    '--listenerSleep',
+    action  = 'store',
+    dest    = 'listenerSleep',
+    default = '0.1',
+    help    = 'A delay in each listener loop to prevent busy-wait.'
+)
+
 
 ## Running
 
