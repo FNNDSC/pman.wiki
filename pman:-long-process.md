@@ -10,7 +10,7 @@ This page describes using ``pman`` to start a process that will run for a reason
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
-pman --raw 1 --http  --port 5010 --listeners 12
+pman --rawmode 1 --http  --port 5010 --listeners 12
 ```
 
 * This page assumes that a previous run has been managed with parameters
