@@ -47,6 +47,7 @@ purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload'
 To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
 
 ##### Using the source repo 
+
 ```bash
 docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
  '{  "action": "hello",
@@ -57,10 +58,10 @@ docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrappe
  }' --quiet --jsonpprintindent 4 
 ```
 
-##### calling docker directly
+##### calling `docker` directly
 
 ```bash
-docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
  '{  "action": "hello",
          "meta": {
                  "askAbout":     "sysinfo",
