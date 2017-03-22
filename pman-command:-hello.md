@@ -28,23 +28,12 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``hello``
 
-### ``purl`` prefix
-
-Start the ``purl`` command with
-
-```bash
-purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
-```
-
-simple copy/paste the above line into a terminal. Do not press enter!
-
-### ``msg`` suffix
+### ``purl`` calling syntax
 
 Assuming satisfied preconditions, let's say ``hello`` to ``pman``. It will echo back some facts about the machine on which is it running.
 
-Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
-
 ```bash
+purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
  '{  "action": "hello",
          "meta": {
                  "askAbout":     "sysinfo",
