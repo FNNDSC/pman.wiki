@@ -13,7 +13,15 @@ Please see the pages on the right to navigate. Note that these are organized **a
 
 ## ``pman``
 
-### Simple test
+### overview
+
+* [overview](https://github.com/FNNDSC/pman/wiki/pman-overview): overview of ``pman`` and its command line flags.
+
+### startup
+
+* [startup](https://github.com/FNNDSC/pman/wiki/pman-startup): how to start ``pman`` in either dockerized or native installs.
+
+### simple test
 
 * [``hello``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): say "hello" to ``pman``.
 
