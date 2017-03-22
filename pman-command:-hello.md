@@ -42,6 +42,33 @@ purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload'
  }' --quiet --jsonpprintindent 4 
 ```
 
+#### Using the dockerized version of `purl`
+
+To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
+
+##### Using the source repo 
+```bash
+docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+ '{  "action": "hello",
+         "meta": {
+                 "askAbout":     "sysinfo",
+                 "echoBack":     "Hi there!"
+         }
+ }' --quiet --jsonpprintindent 4 
+```
+
+##### calling docker directly
+
+```bash
+docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+ '{  "action": "hello",
+         "meta": {
+                 "askAbout":     "sysinfo",
+                 "echoBack":     "Hi there!"
+         }
+ }' --quiet --jsonpprintindent 4 
+```
+
 # return payload
 
 The returned JSON string from the call:
