@@ -5,6 +5,10 @@ This wiki contains documentation on the various core components of this reposito
 
 Please see the pages on the right to navigate. Note that these are organized **alphabetically** which is not optimal. 
 
+# clone the repository
+
+* [clone](https://github.com/FNNDSC/pman/wiki/clone): how to clone (i.e. pull or checkout) the repository.
+
 # ``pypi`` upload
 
 * [``pypi``](https://github.com/FNNDSC/pman/wiki/pypi-upload): how to upload a new release to ``pypi``.
