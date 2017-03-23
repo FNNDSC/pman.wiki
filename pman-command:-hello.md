@@ -48,6 +48,8 @@ To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
 
 ##### Using the source repo 
 
+If you have cloned the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
+
 ```bash
 docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
  '{  "action": "hello",
