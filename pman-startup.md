@@ -30,7 +30,7 @@ Then, if you are using a source repo, run the shadow helper script (with the sam
 docker-bin/pman --rawmode 1 --http  --port 5010 --listeners 12
 ```
 
-This helper script essentially does:
+If you don't have the source repository, you can simply run this:
 
 ```bash
 docker run --name pman -v /home:/Users --rm -ti fnndsc/pman pman --rawmode 1 --http --port 5010 --listeners 12
