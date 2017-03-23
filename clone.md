@@ -2,7 +2,7 @@ Cloning and using the source repo
 
 # Abstract
 
-This page describes how to clone the source repo
+This page describes how to clone the source repo.
 
 # clone with ``http``
 
