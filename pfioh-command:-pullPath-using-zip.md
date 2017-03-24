@@ -41,23 +41,13 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
 
 ## ``info``
 
-### ``purl`` prefix
 
-Start the ``purl`` command with
-
-```bash
-purl --verb POST --http 172.17.0.2:5055/api/v1/cmd/ --msg \
-```
-
-simple copy/paste the above line into a terminal. Do not press enter!
-
-### ``msg`` suffix
+### ``purl`` calling syntax
 
 Assuming satisfied preconditions, let's pull a directory tree from the remote machine/host to the remote local machine:
 
-Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
-
 ```bash
+purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 '{  "action": "pullPath",
     "meta": {
         "remote": {
@@ -78,6 +68,65 @@ Append (copy/paste) the following to the ``purl`` prefix command above and hit e
     }
 }' --quiet --jsonpprintindent 4  
 ```
+
+#### Using the dockerized version of `purl`
+
+To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
+
+##### Using the source repo 
+
+If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
+
+```bash
+docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+'{  "action": "pullPath",
+    "meta": {
+        "remote": {
+            "path":         "/usr/sbin"
+        },
+        "local": {
+            "path":         "/tmp"
+        },
+        "transport": {
+            "mechanism":    "compress",
+            "compress": {
+                "encoding": "base64",
+                "archive":  "zip",
+                "unpack":   true,
+                "cleanup":  true
+            }
+        }
+    }
+}' --quiet --jsonpprintindent 4  
+```
+
+##### Calling `docker` directly
+
+The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
+
+```bash
+docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+'{  "action": "pullPath",
+    "meta": {
+        "remote": {
+            "path":         "/usr/sbin"
+        },
+        "local": {
+            "path":         "/tmp"
+        },
+        "transport": {
+            "mechanism":    "compress",
+            "compress": {
+                "encoding": "base64",
+                "archive":  "zip",
+                "unpack":   true,
+                "cleanup":  true
+            }
+        }
+    }
+}' --quiet --jsonpprintindent 4  
+```
+
 This will pull the remote ``/usr/sbin`` directory to the local machine's ``/tmp`` directory. Note that the ``zip`` compression will not preserve file mode bits (executable files need to have their execute bit explicitly set again).
 
 ## return payload
