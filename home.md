@@ -54,8 +54,12 @@ Please see the pages on the right to navigate. Note that these are organized **a
 
 * [startup](https://github.com/FNNDSC/pman/wiki/pfioh-startup): how to start ``pfioh`` in either dockerized or native installs.
 
-### simple test
+### pushPath
 
-* [``hello``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): say "hello" to ``pman``.
+* [``pushPath``](https://github.com/FNNDSC/pman/wiki/pfioh-command:-pushPath-using-zip): push a local path to a remote machine using a remote ``pfioh`` service.
+
+### pullPath
+
+* [``pullPath``](https://github.com/FNNDSC/pman/wiki/pfioh-command:-pullPath-using-zip): pull a remote path to a local file system space using a remote ``pfioh`` service.
 
 
