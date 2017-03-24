@@ -39,7 +39,7 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
 }
 ```
 
-## ``info``
+## ``pullPath``
 
 
 ### ``purl`` calling syntax
