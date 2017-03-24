@@ -66,7 +66,9 @@ docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrappe
 }' --quiet --jsonpprintindent 4
 ```
 
-##### calling `docker` directly
+##### Calling `docker` directly
+
+The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
 
 ```bash
 docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
