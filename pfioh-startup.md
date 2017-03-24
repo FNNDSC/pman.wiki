@@ -6,10 +6,46 @@ This page provides the ``startup`` instructions for ``pfioh``, as well as what t
 
 ## Startup
 
-To start the ``pfioh`` service, run
+The ``pfioh`` service can be started either "on the metal" (i.e. assuming a local installation) or via a dockerized container. 
+
+### Local installation "on the metal"
+
+To start the ``pfioh`` service assuming a local installation, run
 
 ```bash
 pfioh --forever
+```
+
+### From a docker container
+
+First, make sure that the latest version of the container is accessible;
+
+```bash
+docker pull fnndsc/pman
+```
+
+Then, if you are using a source repo, run the shadow helper script (with the same args) from the `docker-bin` dir -- note that this directory is in the repository source code. **To use this command you must have cloned the repository and be in the base directory**:
+
+```bash
+git clone https://github.com/FNNDSC/pman.git
+```
+
+and then
+
+```bash
+cd pman
+```
+
+followed by
+
+```bash
+docker-bin/pfioh --forever
+```
+
+If you don't have the source repository, you can simply run this:
+
+```bash
+docker run --name pman -v /home:/Users --rm -ti fnndsc/pman pfioh --forever
 ```
 
 see the in-line help or the [overview](https://github.com/FNNDSC/pman/wiki/pfioh-overview) for information on each of the passed flags
