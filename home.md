@@ -44,5 +44,18 @@ Please see the pages on the right to navigate. Note that these are organized **a
 
 * [``reference``](https://github.com/FNNDSC/pman/wiki/pman-command:-reference): reference pages.
 
+## ``pfioh``
+
+### overview
+
+* [overview](https://github.com/FNNDSC/pman/wiki/pfioh-overview): overview of ``pfioh`` and its command line flags.
+
+### startup
+
+* [startup](https://github.com/FNNDSC/pman/wiki/pfioh-startup): how to start ``pfioh`` in either dockerized or native installs.
+
+### simple test
+
+* [``hello``](https://github.com/FNNDSC/pman/wiki/pman-command:-hello): say "hello" to ``pman``.
 
 
