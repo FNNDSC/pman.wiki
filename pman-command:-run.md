@@ -30,24 +30,46 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``run``
 
-
-### ``purl`` prefix
-
-Start the ``purl`` command with
-
-```bash
-purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
-```
-
-simple copy/paste the above line into a terminal. Do not press enter!
-
-### ``msg`` suffix
+### ``purl`` calling syntax
 
 The real purpose of `pman` is to manage processes. Let's send it a simple job, the UNIX calendar command to simply print a month in a given year. In this case, the command we wish to run is `cal 7 1970`. 
 
-Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
+```bash
+purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+'{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970",
+                "auid":     "rudolphpienaar",
+                "jid":      "cal-job-1234",
+                "threaded": true
+        }
+}' --quiet --jsonpprintindent 4
+```
+
+#### Using the dockerized version of `purl`
+
+To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
+
+##### Using the source repo 
+
+If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
 
 ```bash
+docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+'{  "action": "run",
+        "meta": {
+                "cmd":      "cal 7 1970",
+                "auid":     "rudolphpienaar",
+                "jid":      "cal-job-1234",
+                "threaded": true
+        }
+}' --quiet --jsonpprintindent 4
+```
+
+##### calling `docker` directly
+
+```bash
+docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 '{  "action": "run",
         "meta": {
                 "cmd":      "cal 7 1970",
