@@ -46,7 +46,7 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
 Assuming satisfied preconditions, let's push a directory tree from the machine/host running ``purl`` to the remote machine:
 
 ```bash
-purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
