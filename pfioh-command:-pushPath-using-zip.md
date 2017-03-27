@@ -77,7 +77,7 @@ To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
 If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
 
 ```bash
-docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
@@ -104,7 +104,7 @@ docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrappe
 The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
 
 ```bash
-docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
