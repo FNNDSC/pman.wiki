@@ -6,11 +6,11 @@
 
 ## Installation / setup
 
-See the main page [here](https://github.com/FNNDSC/pman).
+See the main page [here](https://github.com/FNNDSC/pfioh).
 
 ## Startup
 
-See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup).
+See the startup docs [here](https://github.com/FNNDSC/pfioh/wiki/pfioh-startup).
 
 ## Flags
 
