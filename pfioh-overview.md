@@ -34,9 +34,12 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup).
 
    A boolean flag. Default is `true`. If `true` the service runs effectively forever, or until explicitly told to shut down. In `false` mode, service will service one request and then self-shutdown.
 
+* --storeBase <directory>
+
+   The base directory that `pfioh` uses as storage. All key tokens referring to a given push/pull are stored as subdirectories off this base directory. 
 
 ## Transfer modes
 
-`pfioh` is typically used to transfer files (and directories) from one host to another. This payload is zipped and unzipped as necessary. Other than zip type transfer, `pman` also allows for `copy` and `symlink` type transfers (only useful in a NFS type filesystem).
+`pfioh` is typically used to transfer files (and directories) from one host to another. This payload is zipped and unzipped as necessary. Other than zip type transfer, `pfioh` also allows for `copy` and `symlink` type transfers (only useful in a NFS type filesystem).
 
 _--30--_
