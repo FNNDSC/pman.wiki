@@ -6,7 +6,12 @@ This page describes the ``status`` command to ``pman``. It is used to return a l
 
 ## Preconditions
 
-* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
+ * export an env variable, ``HOST_IP`` containing the IP of the host running the ``pman`` service. This var will be used in the examples on this page.
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+```
+
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
@@ -41,12 +46,12 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``status``
 
-### ``purl`` calling syntax
+### ``pfurl`` calling syntax
 
 Assuming satisfied preconditions, let's search for the status information about a process. For example, let's ask for the `status` of the app with ``jid`` of ``cal-job-1234``:
 
 ```bash
-purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+pfurl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 '{  "action": "status",
         "meta": {
                 "key":          "jid",
@@ -55,37 +60,6 @@ purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload'
 }' --quiet --jsonpprintindent 4  
 ```
 
-#### Using the dockerized version of `purl`
-
-To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
-
-##### Using the source repo 
-
-If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
-
-```bash
-docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
-'{  "action": "status",
-        "meta": {
-                "key":          "jid",
-                "value":        "cal-job-1234"
-        }
-}' --quiet --jsonpprintindent 4  
-```
-
-##### Calling `docker` directly
-
-The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
-
-```bash
-docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
-'{  "action": "status",
-        "meta": {
-                "key":          "jid",
-                "value":        "cal-job-1234"
-        }
-}' --quiet --jsonpprintindent 4  
-```
 ## return payload
 
 The above call returns the JSON string:
