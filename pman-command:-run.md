@@ -6,7 +6,12 @@ This page describes the ``run`` command to ``pman``. It is used to spawn a proce
 
 ## Preconditions
 
-* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
+ * export an env variable, ``HOST_IP`` containing the IP of the host running the ``pman`` service. This var will be used in the examples on this page.
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+```
+
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
@@ -35,27 +40,7 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 The real purpose of `pman` is to manage processes. Let's send it a simple job, the UNIX calendar command to simply print a month in a given year. In this case, the command we wish to run is `cal 7 1970`. 
 
 ```bash
-pfurl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
-'{  "action": "run",
-        "meta": {
-                "cmd":      "cal 7 1970",
-                "auid":     "rudolphpienaar",
-                "jid":      "cal-job-1234",
-                "threaded": true
-        }
-}' --quiet --jsonpprintindent 4
-```
-
-#### Using the dockerized version of `pfurl`
-
-To use the dockerized version of `pfurl`, and assuming a `pman` on the given IP:
-
-##### Using the source repo 
-
-If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
-
-```bash
-docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 '{  "action": "run",
         "meta": {
                 "cmd":      "cal 7 1970",
