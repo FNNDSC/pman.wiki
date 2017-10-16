@@ -55,31 +55,36 @@ pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd --jsonwrapper 'payload
 
 The above call returns the JSON string:
 
-```json
+```javascript
 {
-    "meta": {
-        "jid": "cal-job-1234",
-        "threaded": true,
-        "cmd": "cal 7 1970",
-        "auid": "rudolphpienaar"
-    },
-    "status": true,
     "path": "/api/v1/cmd",
-    "jobRootDir": "20170303164938.122651_6e09943c-6fc0-45c8-b088-2394e5886b69",
     "receivedByServer": [
         "POST /api/v1/cmd HTTP/1.1\r",
-        "Host: 172.17.0.2:5010\r",
-        "User-Agent: PycURL/7.43.0 libcurl/7.47.0 GnuTLS/3.4.10 zlib/1.2.8 libidn/1.32 librtmp/2.3\r",
+        "Host: 10.17.24.163:5010\r",
+        "User-Agent: PycURL/7.43.0 libcurl/7.52.1 OpenSSL/1.0.2g zlib/1.2.11 libidn2/0.16 libpsl/0.17.0 (+libidn2/0.16) librtmp/2.3\r",
         "Accept: */*\r",
-        "Content-type: application/vnd.collection+json\r",
         "Content-Length: 128\r",
+        "Content-Type: application/x-www-form-urlencoded\r",
+        "Via: 1.1 lofnetsg1\r",
+        "Connection: Keep-Alive\r",
+        "X-BlueCoat-Via: 92f6bd6899b3e493\r",
         "\r",
-        "{\"payload\": {\"meta\": {\"jid\": \"cal-job-1234\", \"threaded\": true, \"cmd\": \"cal 7 1970\", \"auid\": \"rudolphpienaar\"}, \"action\": \"run\"}}"
+        "{\"payload\": {\"meta\": {\"cmd\": \"cal 7 1970\", \"threaded\": true, \"auid\": \"rudolphpienaar\", \"jid\": \"cal-job-1234\"}, \"action\": \"run\"}}"
     ],
-    "action": "run",
+    "status": true,
     "payloadsize": 128,
+    "jobRootDir": "20171016101909.349574_9b2aeb46-d87f-4a90-895a-de0d2a4cd9f2",
+    "meta": {
+        "cmd": "cal 7 1970",
+        "threaded": true,
+        "auid": "rudolphpienaar",
+        "jid": "cal-job-1234"
+    },
+    "action": "run",
     "RESTverb": "POST",
-    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r"
+    "client_json_len": 128,
+    "RESTheader": "POST /api/v1/cmd HTTP/1.1\r",
+    "client_json_payload": "{\"payload\": {\"meta\": {\"cmd\": \"cal 7 1970\", \"threaded\": true, \"auid\": \"rudolphpienaar\", \"jid\": \"cal-job-1234\"}, \"action\": \"run\"}}"
 }
 ```
 
