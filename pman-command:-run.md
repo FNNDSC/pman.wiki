@@ -30,12 +30,12 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``run``
 
-### ``purl`` calling syntax
+### ``pfurl`` calling syntax
 
 The real purpose of `pman` is to manage processes. Let's send it a simple job, the UNIX calendar command to simply print a month in a given year. In this case, the command we wish to run is `cal 7 1970`. 
 
 ```bash
-purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+pfurl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 '{  "action": "run",
         "meta": {
                 "cmd":      "cal 7 1970",
@@ -46,32 +46,16 @@ purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload'
 }' --quiet --jsonpprintindent 4
 ```
 
-#### Using the dockerized version of `purl`
+#### Using the dockerized version of `pfurl`
 
-To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
+To use the dockerized version of `pfurl`, and assuming a `pman` on the given IP:
 
 ##### Using the source repo 
 
 If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
 
 ```bash
-docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
-'{  "action": "run",
-        "meta": {
-                "cmd":      "cal 7 1970",
-                "auid":     "rudolphpienaar",
-                "jid":      "cal-job-1234",
-                "threaded": true
-        }
-}' --quiet --jsonpprintindent 4
-```
-
-##### Calling `docker` directly
-
-The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
-
-```bash
-docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 '{  "action": "run",
         "meta": {
                 "cmd":      "cal 7 1970",
