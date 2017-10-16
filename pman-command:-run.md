@@ -15,7 +15,7 @@ export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
-pman --rawmode 1 --http  --port 5010 --listeners 12
+rm -fr /tmp/pman ; pman --rawmode 1 --http  --port 5010 --listeners 12
 ```
 
 ## ``msg`` summary
