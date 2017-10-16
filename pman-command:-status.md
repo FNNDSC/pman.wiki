@@ -51,7 +51,7 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 Assuming satisfied preconditions, let's search for the status information about a process. For example, let's ask for the `status` of the app with ``jid`` of ``cal-job-1234``:
 
 ```bash
-pfurl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
 '{  "action": "status",
         "meta": {
                 "key":          "jid",
