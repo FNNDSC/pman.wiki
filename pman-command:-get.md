@@ -6,12 +6,18 @@ This page describes the ``get`` command to ``pman``. It is used to simply ``get`
 
 ## Preconditions
 
-* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
 pman --rawmode 1 --http  --port 5010 --listeners 12
 ```
+
+* A <tt>HOST_IP</tt> environment variable that denotes the IP of the host housing the service. In Linux, you can do:
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+```
+
 
 * This page assumes that a previous run has been managed with parameters
 
