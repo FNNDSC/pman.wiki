@@ -51,7 +51,7 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 Start the ``purl`` command with
 
 ```bash
-purl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
+pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
      --jsonwrapper 'payload'  --msg \
 '{  "action": "get",
         "meta": {
