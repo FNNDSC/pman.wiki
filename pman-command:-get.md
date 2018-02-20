@@ -51,25 +51,14 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 Start the ``purl`` command with
 
 ```bash
-purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload'  --msg \
-```
-
-simple copy/paste the above line into a terminal. Do not press enter!
-
-### ``msg`` suffix
-
-Assuming satisfied preconditions, let's simply ``get`` some elements directly from the ``pman`` database/datatree. The representation of data in the ``pman`` database is directly equivalent also to how data is saved to the ``pman`` database on the host machine running the ``pman`` service.
-
-Append (copy/paste) the following to the ``purl`` prefix command above and hit enter:
-
-```bash
+purl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
+     --jsonwrapper 'payload'  --msg \
 '{  "action": "get",
         "meta": {
                 "path":        "/"
         }
 }' --quiet --jsonpprintindent 4      
 ```
-
 
 ## return payload
 
