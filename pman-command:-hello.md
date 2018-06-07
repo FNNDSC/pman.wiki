@@ -1,12 +1,13 @@
 # `pman` command: ``hello``
 
 ## Abstract
-
-This page describes the ``hello`` command to ``pman``. It is used to simply test if a ``pman`` service is running and responding to requests.
-
 ## Preconditions
 
-* This page assumes that ``pman`` is listening on: ``172.17.0.2:5010``.
+* A <tt>HOST_IP</tt> environment variable that denotes the IP of the host housing the service. In Linux, you can do:
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+```
 * Make sure that ``pman`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pman-startup) for more info):
 
 ```bash
@@ -28,42 +29,12 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 
 ## ``hello``
 
-### ``purl`` calling syntax
+### ``pfurl`` calling syntax
 
 Assuming satisfied preconditions, let's say ``hello`` to ``pman``. It will echo back some facts about the machine on which is it running.
 
 ```bash
-purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
- '{  "action": "hello",
-         "meta": {
-                 "askAbout":     "sysinfo",
-                 "echoBack":     "Hi there!"
-         }
- }' --quiet --jsonpprintindent 4 
-```
-
-#### Using the dockerized version of `purl`
-
-To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
-
-##### Using the source repo 
-
-If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
-
-```bash
-docker-bin/purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
- '{  "action": "hello",
-         "meta": {
-                 "askAbout":     "sysinfo",
-                 "echoBack":     "Hi there!"
-         }
- }' --quiet --jsonpprintindent 4 
-```
-
-##### calling `docker` directly
-
-```bash
-docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
  '{  "action": "hello",
          "meta": {
                  "askAbout":     "sysinfo",
