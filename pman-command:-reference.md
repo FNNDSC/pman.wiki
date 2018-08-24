@@ -158,7 +158,7 @@ Compound statements are a string of statements executed in series, joined via ``
 ```bash
 '{  "action": "run",
         "meta": {
-                "cmd":      "cal 7 1970; ls /home ; sleep 10 ; ls /tmpp; sleep 5; cal 7 2070",
+                "cmd":      "cal 7 1970; ls /home ; sleep 10 ; ls /tmp; sleep 5; cal 7 2070",
                 "auid":     "rudolphpienaar",
                 "jid":      "compound-cal2",
                 "threaded": true
@@ -181,7 +181,7 @@ Compound statements are a string of statements executed in series, joined via ``
 ```bash
 '{  "action": "run",
         "meta": {
-                "cmd":      "cal 7 1970 && ls /home && sleep 10 && ls /tmpp && sleep 5; cal 7 2070",
+                "cmd":      "cal 7 1970 && ls /home && sleep 10 && ls /tmp && sleep 5; cal 7 2070",
                 "auid":     "rudolphpienaar",
                 "jid":      "compound-cal3",
                 "threaded": true

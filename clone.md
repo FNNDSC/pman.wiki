@@ -18,7 +18,7 @@ Change directory to some location to contain the source repo. We'd suggest a dir
 
 ```bash
 cd ~/
-mkdir src      # assumng that this doesn't exist yet
+mkdir src      # assuming that this doesn't exist yet
 ```
 
 ## clone with ``http``
