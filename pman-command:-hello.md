@@ -34,7 +34,8 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 Assuming satisfied preconditions, let's say ``hello`` to ``pman``. It will echo back some facts about the machine on which is it running.
 
 ```bash
-pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd --jsonwrapper 'payload' --msg \
+pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
+      --jsonwrapper 'payload' --msg \
  '{  "action": "hello",
          "meta": {
                  "askAbout":     "sysinfo",
