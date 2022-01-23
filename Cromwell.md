@@ -92,3 +92,4 @@ STOREBASE=/some/path/on/nfs/server
 
 `/some/path/on/nfs/server` should be a filesystem mounted in `pfcon` and in the SLURM cluster on the same path.
 
+Authentication with Cromwell is not currently supported.
