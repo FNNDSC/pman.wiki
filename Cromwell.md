@@ -86,7 +86,7 @@ pman should be configured with the environment variables:
 SECRET_KEY=aaaaaaaa
 CONTAINER_ENV=cromwell
 CROMWELL_URL=http://example.com/
-STORAGE_TYPE=nfs
+STORAGE_TYPE=host
 STOREBASE=/some/path/on/nfs/server
 ```
 
