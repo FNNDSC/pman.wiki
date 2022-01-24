@@ -10,7 +10,7 @@ In particular, we are interested in using Cromwell to run _ChRIS_ plugins using 
 
 Actually, Cromwell is most similar in functionality as the pfcon + pman duo.
 
-For our convenience, we have implemented a shim for pman to dispatch requests to Cromwell. In theory, this means all platforms supported by Cromwell are now also supported by _ChRIS_. But in reality, this of course takes some effort.
+For our convenience, we have implemented a shim for pman to dispatch requests to Cromwell. In theory, this means all platforms supported by Cromwell are now also supported by _ChRIS_.
 
 ## Architecture
 
