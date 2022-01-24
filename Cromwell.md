@@ -75,8 +75,10 @@ sharedir="$5"
 
 export SINGULARITY_CACHEDIR=/work/singularity-cache
 module load singularity/3.8.5
-exec singularity exec --containall  -B "$cwd" -B "$sharedir:/share" "docker://$image" "$shell" "$script"
+exec singularity exec --containall  -B "$cwd" -B "$sharedir:/share" "docker://$image" "$shell" "$script" 2>&1
 ```
+
+Note the `2>&1` syntax, which redirects stderr to stdout. In ChRIS, there is only the concept of one output stream.
 
 ### pman, pfcon, and Data Localization
 
