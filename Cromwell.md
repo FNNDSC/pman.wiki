@@ -32,9 +32,9 @@ backend {
         runtime-attributes = """
         Int runtime_minutes = 5
         Int cpus = 2
-        Int requested_memory_mb_per_core = 4000
-        String queue = "short"
-        String account = "mylab"
+        Int requested_memory = 4000
+        String slurm_partition = "short"
+        String slurm_account = "mylab"
         String docker
         String sharedir
         """
