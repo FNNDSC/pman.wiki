@@ -46,7 +46,7 @@ backend {
         # https://github.com/broadinstitute/cromwell/blob/develop/cromwell.example.backends/singularity.slurm.conf
         sbatch -J ${job_name} \
             -D ${cwd} -o ${out} -e ${err} -t ${timelimit} \
-            -p ${queue} -A ${account} \
+            -p ${slurm_partition} -A ${slurm_account} \
             --cpus-per-task ${cpu} \
             --mem ${memory} \
             --gpus-per-task ${gpus_per_task} \
