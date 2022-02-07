@@ -103,7 +103,7 @@ CONTAINER_ENV=cromwell
 CROMWELL_URL=http://example.com/
 STORAGE_TYPE=host
 STOREBASE=/some/path/on/nfs/server
-TIMELIMIT=30
+TIMELIMIT_MINUTES=30
 ```
 
 `/some/path/on/nfs/server` should be a filesystem mounted in `pfcon` and in the SLURM cluster on the same path.
