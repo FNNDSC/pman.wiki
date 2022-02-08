@@ -32,7 +32,7 @@ backend {
         runtime-attributes = """
         Int timelimit = 30
         Int cpu = 1
-        String memory = "4000M"
+        Int memory_mb = 4000
         Int gpus_per_task = 0
         Int number_of_workers = 1
         String slurm_partition = "short"
@@ -74,6 +74,12 @@ if [ "${gpus_per_task}" -gt "0" ]; then
 fi
 ```
 
+GPU usage on SLURM can be different. Consult your cluster's specific documentation. E.g. it is common for the `--gres` flag to be used:
+
+```
+sbatch ... --gres=gpu:Titan_RTX:2 ...
+```
+
 #### Singularity Wrapper Script
 
 `chrispl_singularity_wrapper.sh` should be a wrapper script which executes *ChRIS* plugins using Apptainer. It can also have more features such as management of the Singularity image build cache. Here is a basic example satisfying the above usage:
@@ -86,12 +92,14 @@ shell="$3"
 script="$4"
 sharedir="$5"
 
+if [ -n "$SLURM_JOB_GPUS" ]; then
+  gpu_flag='--nv'
+fi
+
 export SINGULARITY_CACHEDIR=/work/singularity-cache
 module load singularity/3.8.5
-exec singularity exec --containall  -B "$cwd" -B "$sharedir:/share" "docker://$image" "$shell" "$script" 2>&1
+exec singularity exec --containall $gpu_flag -B "$cwd" -B "$sharedir:/share" "docker://$image" "$shell" "$script"
 ```
-
-Note the `2>&1` syntax, which redirects stderr to stdout. In ChRIS, there is only the concept of one output stream.
 
 ### pman, pfcon, and Data Localization
 
