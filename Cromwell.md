@@ -18,7 +18,7 @@ For our convenience, we have implemented a shim for pman to dispatch requests to
 
 ### System Account
 
-The container user (or mapped UID) of `pfcon` and `Cromwell` must be the same, and one of an authorized SLURM user.
+The container user (or mapped UID) of _pfcon_ and _Cromwell_ must be the same, and one of an authorized SLURM user.
 
 ### Cromwell + SLURM
 
