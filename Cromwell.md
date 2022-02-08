@@ -37,7 +37,7 @@ backend {
         Int timelimit = 30
         Int cpu = 1
         Int memory_mb = 4000
-        Int gpus_per_task = 0
+        Int gpu_limit = 0
         Int number_of_workers = 1
         String slurm_partition = "short"
         String slurm_account = "mylab"
@@ -53,7 +53,7 @@ backend {
             -p ${slurm_partition} -A ${slurm_account} \
             --cpus-per-task ${cpu} \
             --mem ${memory} \
-            --gpus-per-task ${gpus_per_task} \
+            --gpus-per-task ${gpu_limit} \
             --nodes ${number_of_workers} \
             chrispl_singularity_wrapper.sh \
                 ${cwd}:${docker_cwd} \
@@ -73,7 +73,7 @@ Usually, the GPU nodes of a SLURM cluster are in a different partition. So it ma
 
 ```shell
 partition=${slurm_partition}
-if [ "${gpus_per_task}" -gt "0" ]; then
+if [ "${gpu_limit}" -gt "0" ]; then
   partition=has-gpu
 fi
 ```
@@ -81,7 +81,7 @@ fi
 GPU usage on SLURM can be different. Consult your cluster's specific documentation. E.g. it is common for the `--gres` flag to be used:
 
 ```
-sbatch ... --gres=gpu:Titan_RTX:2 ...
+sbatch ... --gres=gpu:Titan_RTX:${gpu_limit} ...
 ```
 
 #### Singularity Wrapper Script
